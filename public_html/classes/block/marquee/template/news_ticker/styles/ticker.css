@@ -26,6 +26,14 @@
 	background-color: transparent;
 	text-transform: uppercase;
 }
+/* Reserve the icon width before the images load, otherwise the ticker
+   computes its content offset from a zero-width title and the news text
+   is drawn over the icons. */
+.ticker-title img {
+	width: 20px;
+	height: 20px;
+	vertical-align: middle;
+}
 .ticker-content {
 	margin: 0px;
 	padding-top: 9px;

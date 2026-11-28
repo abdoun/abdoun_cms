@@ -466,7 +466,7 @@ div.art-header-jpeg .art-header-icon {
    height="20" icons up to their natural 128px size. Keep the icons at
    their intended size and let the ticker fit inside narrow screens. */
 .art-marquee-bar .ticker-title img {
-    width: auto !important;
+    width: 20px !important;
     height: 20px !important;
     max-width: none !important;
     max-height: 20px !important;
