@@ -206,18 +206,16 @@ class link extends ext
         
         $content = ob_get_contents();
         ob_end_clean();
-        if($res['permission'][0]==1)
+        $target=box::safe_link_url($res['body'][0]);
+        if($res['permission'][0]==1 || ($res['permission'][0]==2 && $_SESSION['username']!='' && membership::content_member($this->params['id'])))
         {
-            if($res['body'][0]!='')
+            if($target!='')
             {
-                box::goto_($res['body'][0]);
+                box::goto_($target);
             }
-        }
-        elseif($res['permission'][0]==2 && $_SESSION['username']!='' && membership::content_member($this->params['id']))
-        {
-            if($res['body'][0]!='')
+            else
             {
-                box::goto_($res['body'][0]);
+                echo str_replace('<content_tag />','Invalid link target',$html);
             }
         }
         else

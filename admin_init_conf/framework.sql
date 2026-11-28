@@ -112,7 +112,7 @@ CREATE TABLE `content` (
 -- Records of content
 -- ----------------------------
 INSERT INTO `content` VALUES ('318', '', 'sec', 'About RLC', 'About RLC', null, '1', '1', '2', 'dark_folder_image.png', 'About RLC', '2', '10', '1', '', '368', '2', '1', '1', null, '', null, '1', '1', '1', '0');
-INSERT INTO `content` VALUES ('323', '318', 'link', 'RSS', 'RSS', 'rss.php?l=1', '1', '1', '2', 'dark_folder_image.png', 'RSS', '2', '8', '1', '', '449', '2', '1', '1', null, '', null, '1', '1', '1', '0');
+INSERT INTO `content` VALUES ('323', '318', 'link', 'RSS', 'RSS', '/rss.php?l=1', '1', '1', '2', 'dark_folder_image.png', 'RSS', '2', '8', '1', '', '449', '2', '1', '1', null, '', null, '1', '1', '1', '0');
 INSERT INTO `content` VALUES ('334', '318', 'ext', 'join us', 'join us for our newsletter', 'join', '1', '1', '2', 'dark_folder_image.png', 'join', '2', '14', '1', '', '519', '2', '1', '1', null, '', null, '2', '1', '1', '1');
 INSERT INTO `content` VALUES ('388', '318', 'body', 'About us', 'about us', '<p>\r\n	About us</p>\r\n', '1', '1', '2', 'dark_folder_image.png', 'about us', '2', '30', '2', '', '6865', '2', '1', '1', null, '', null, '1', '2', '1', '2');
 INSERT INTO `content` VALUES ('391', '318', 'ext', 'Sitemap', 'sitemap', 'map', '1', '1', '2', '/images/sitemap.png', 'sitemap', '2', '16', '1', '', '388', '2', '1', '1', null, '', null, '2', '1', '2', '1');
