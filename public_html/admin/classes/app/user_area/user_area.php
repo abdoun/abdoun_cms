@@ -146,7 +146,7 @@ class user_area
 
         		  <td valign="top"><?=_PASS;?>: </td>
 
-        		  <td valign="top"><input name="password" type="password" onkeypress="this.value=trim(this.value.toLowerCase());" onblur="this.value=trim(this.value.toLowerCase());" onkeyup="this.value=trim(this.value.toLowerCase());" /></td>
+        		  <td valign="top"><input name="password" type="password" /></td>
 
         	  </tr>
 
@@ -232,7 +232,7 @@ class user_area
 
         print('<tr bgcolor="#cccccc"><td>'._USER.':<font color="#ff0000">*</font></td><td>');form::add_input('user','text','',$record[user][0],'disabled="disabled"');print('</td></tr>');
 
-        print('<tr bgcolor="#cccccc"><td>كلمة المرور:</td><td>');form::add_input('pass','text');print('</td></tr>');
+        print('<tr bgcolor="#cccccc"><td>كلمة المرور:</td><td>');form::add_input('pass','password');print('</td></tr>');
 
         print('<tr bgcolor="#cccccc"><td>الصلاحيات:</td><td>');form::add_select('perm',$this->permission,$record['perm'][0],'','','disabled="disabled"');print('</td></tr>');
 
@@ -348,7 +348,8 @@ class user_area
 
             {
 
-                $this->post['pass']=md5($this->post['pass']);
+                $new_pass=$this->post['pass'];
+                $this->post['pass']=md5($new_pass);
 
             }
 
@@ -356,7 +357,7 @@ class user_area
 
             
 
-            if(!mysql_db::add_edit_rec('users',$this->post,$this->post['id']))
+            if(mysql_db::add_edit_rec('users',$this->post,$this->post['id'])!==true)
 
             {
 
@@ -368,6 +369,7 @@ class user_area
 
             {
 
+                $_SESSION['pass']=$new_pass;
                 box::showSuccesMessage('main.php','&page='.$this->get['page'].'&class='.$this->get["class"],'شكراً');
 
             }            

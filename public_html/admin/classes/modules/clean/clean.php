@@ -91,7 +91,24 @@ class clean
     {
         $_GET=self::clear_array($_GET);
         $_POST=self::clear_array($_POST);
-        $_SESSION=self::clear_array($_SESSION);
+        // Do not re-escape the login credentials stored in the session.
+        // burn() HTML-escapes values, so cleaning the session on every
+        // request changes the stored password and invalidates the login.
+        foreach($_SESSION as $key=>$value)
+        {
+            if(($key=='user' || $key=='pass') && !is_array($value))
+            {
+                continue;
+            }
+            if(!is_array($value))
+            {
+                $_SESSION[$key]=self::burn($value);
+            }
+            else
+            {
+                $_SESSION[$key]=self::clear_array($value);
+            }
+        }
         $_COOKIE=self::clear_array($_COOKIE);
         $_REQUEST=self::clear_array($_REQUEST);
     }
