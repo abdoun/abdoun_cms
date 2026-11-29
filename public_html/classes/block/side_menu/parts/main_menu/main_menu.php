@@ -46,7 +46,7 @@ class main_menu
             $no=mysql_db::get_rec_no("content where parent='".$res[id][$i]."' and enabled>1 and menu='2' and language='$l' and `type`<>''");
             if($no>0)
             {
-                $href='javascript://';
+                $href='javascript:void(0)';
             }
             else
             {
@@ -71,7 +71,8 @@ class main_menu
             {
                 //$content.='<div><a href="page_'.$l.'_'.$res['id'][$i].'_'.$res['type'][$i].'_content_'.$brand.'_0_'.clean::clean_url($res['title'][$i]).'">'.$res['title'][$i].'</a></div>';
                 $content.='<li>';
-                $content.='<a'.$selected.' id="li_'.$res[id][$i].'" href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'">';
+                $link_href=($href=='javascript:void(0)')?$href:$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]);
+                $content.='<a'.$selected.' id="li_'.$res[id][$i].'" href="'.$link_href.'">';
                 if($parent==''){$content.='<span class="l"></span><span class="r"></span><span class="t">';}                
                 $content.=$res['title'][$i];
                 if($parent==''){$content.='</span>';}                
@@ -90,7 +91,8 @@ class main_menu
             {
                 //$content.='<div><a href="page_'.$l.'_'.$res['id'][$i].'_'.$res['type'][$i].'_content_'.$brand.'_0_'.clean::clean_url($res['title'][$i]).'">'.$res['title'][$i].'</a></div>';
                 $content.='<li>';
-                $content.='<a'.$selected.' id="li_'.$res[id][$i].'" href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'">';
+                $link_href=($href=='javascript:void(0)')?$href:$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]);
+                $content.='<a'.$selected.' id="li_'.$res[id][$i].'" href="'.$link_href.'">';
                 if($parent==''){$content.='<span class="l"></span><span class="r"></span><span class="t">';}                
                 $content.=$res['title'][$i];
                 if($parent==''){$content.='</span>';}                

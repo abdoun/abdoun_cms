@@ -29,7 +29,7 @@ class header_menu
                 {
                     if($value==$_GET['page']){$active='';}else{$active='';}
                     //$return.='<li><a href="javascript:hpReq.getData(\'main.php?page='.$value.'&class='.$value.'&d=\'+new Date().getTime(),\'bTarTd\');" '.$active.'><span class="l"></span><span class="r"></span><span class="t">'.$app_title.'</span></a></li>';
-                    $return.='<li><a onclick="'.box::href_req('page='.$value.'&class='.$value,'bTarTd').'" href="javascript://" '.$active.'><span class="l"></span><span class="r"></span><span class="t">'.$app_title.'</span></a></li>';
+                    $return.='<li><a onclick="'.box::href_req('page='.$value.'&class='.$value,'bTarTd').'" href="javascript:void(0)" '.$active.'><span class="l"></span><span class="r"></span><span class="t">'.$app_title.'</span></a></li>';
                 }
             }           
         }

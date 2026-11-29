@@ -70,7 +70,7 @@ class user_area
 
                     	<td><h1 align="'. _ALIGN .'">تحرير معلومات الحساب</h1></td>
 
-                    	<td><a href="javascript://" onclick="_.get(\'main.php?page='.$this->get['page'].'&class='.$this->get['page'].'&event=signout&d=\'+new Date().getTime(), function(data) {_(\'#bTarTd\').html(data);});">تسجيل خروج</a></td>
+                    	<td><a href="javascript:void(0)" onclick="_.get(\'main.php?page='.$this->get['page'].'&class='.$this->get['page'].'&event=signout&d=\'+new Date().getTime(), function(data) {_(\'#bTarTd\').html(data);});">تسجيل خروج</a></td>
 
                     </tr>
 
