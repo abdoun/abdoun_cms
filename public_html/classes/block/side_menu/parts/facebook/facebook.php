@@ -23,7 +23,7 @@ class facebook
             $this->browse($get['l']);
         }
     }
-    protected function template_include()
+    protected static function template_include()
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
@@ -33,13 +33,13 @@ class facebook
         $arr=explode('classes',$path);
         return 'classes/'.$arr[1];
     }
-    protected function browse()
+    protected static function browse()
     {
         ?><script src="http://connect.facebook.net/en_US/all.js#xfbml=1"></script>
        	<fb:like-box border_color="#AAAAAA" header="true" href="https://www.facebook.com/R.L.C.Damascus" show_faces="true" stream="true" width="230" height="600"></fb:like-box>
         <?php
     }
-    function view($l='')
+    static function view($l='')
     {
        
            $html=self::template_include();

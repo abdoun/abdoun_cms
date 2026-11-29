@@ -7,17 +7,20 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class last_articles 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
-    function get_url()
+    static function get_url()
+
     {
         $path=str_replace('\\','/',substr(__FILE__,0,-strlen(basename(__FILE__))).'template/');
         $arr=explode('classes',$path);
         return 'classes/'.$arr[1];
     }
-    protected function data_menu($l,& $content='')
+    protected static function data_menu($l,& $content='')
+
     {
        $res=mysql_db::get_records_by_key("select 
                                                 a.id,
@@ -34,7 +37,7 @@ class last_articles
                                                  a.`type`='' 
                                                  order by id desc
                                                  limit 8");
-       for($i=0;$i<count($res['id']);$i++)
+       for($i=0;$i<count($res['id'] ?? array());$i++)
        {
             
             if($res['permission'][$i]==1)
@@ -56,7 +59,7 @@ class last_articles
         //$content.=self::data_menu($l,$res['id'][$i],$content);
        }
     }
-    function view($l='')
+    static function view($l='')
     {
        $html=self::template_include();
        self::data_menu($l,$content);

@@ -30,7 +30,8 @@ class block_
             </div>
         </div><?php
     }
-    function box_border($body='')
+    static function box_border($body='')
+
     {
         ?><div class="art-block">
             <div class="art-block-tl"></div>

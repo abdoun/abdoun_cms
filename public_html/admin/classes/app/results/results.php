@@ -116,16 +116,16 @@ class results
         //$q=mysql_db::get_records_to_key("select id,question from questions where form='".$this->get['form']."' order by ordered");
         $q=mysql_db::get_records_by_key("select question from results where session='".$re['id'][0]."' order by id");
         echo'<table style="border: solid #333 1px;"><tr><td style="border: solid #333 1px;">-</td>';
-        for($i=0;$i<count($q['question']);$i++)
+        for($i=0;$i<count($q['question'] ?? array());$i++)
         {
             echo '<td style="border: solid #333 1px;" bgcolor="#f0f0f0">'.$this->get_questions($q['question'][$i]).'</td>';
         }
         echo '</tr>';
-        for($j=0;$j<count($re['id']);$j++)
+        for($j=0;$j<count($re['id'] ?? array());$j++)
         {
             echo '<tr><td style="border: solid #333 1px;">'.$re['id'][$j].'</td>';
             $res[$j]=mysql_db::get_records_by_key("select * from results where session='".$re['id'][$j]."' order by id");
-            for($k=0;$k<count($res[$j]['id']);$k++)
+            for($k=0;$k<count($res[$j]['id'] ?? array());$k++)
             {
                 if($this->get_type_question($res[$j]['question'][$k])>1){$res[$j]['answer'][$k]=$this->get_answers($res[$j]['answer'][$k]);}
                 echo '<td style="border: solid #333 1px;">'.$res[$j]['answer'][$k].'</td>';

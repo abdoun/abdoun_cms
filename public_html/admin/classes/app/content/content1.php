@@ -284,7 +284,7 @@ class content
             $ids=mysql_db::get_records("select id from ".$this->params['page']." where parent=".$this->params['id']."");
             if($ids!=false)
             {
-                for($i=0;$i<count($ids[0]);$i++)
+                for($i=0;$i<count($ids[0] ?? array());$i++)
                 {
                     $this->params['id']=$ids[0][$i];
                     $this->delete_once();

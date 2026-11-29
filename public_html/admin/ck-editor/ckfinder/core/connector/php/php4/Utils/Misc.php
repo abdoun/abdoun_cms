@@ -25,7 +25,8 @@ if (!defined('IN_CKFINDER')) exit;
  */
 class CKFinder_Connector_Utils_Misc
 {
-    function getErrorMessage($number, $arg = "") {
+    static function getErrorMessage($number, $arg = "") {
+
         $langCode = 'en';
         if (!empty($_GET['langCode']) && preg_match("/^[a-z\-]+$/", $_GET['langCode'])) {
             if (file_exists(CKFINDER_CONNECTOR_LANG_PATH . "/" . $_GET['langCode'] . ".php"))
@@ -52,7 +53,8 @@ class CKFinder_Connector_Utils_Misc
      * @param mixed $value
      * @return boolean
      */
-    function booleanValue($value)
+    static function booleanValue($value)
+
     {
         if (strcasecmp("false", $value) == 0 || strcasecmp("off", $value) == 0 || !$value) {
             return false;
@@ -80,7 +82,8 @@ class CKFinder_Connector_Utils_Misc
      * @param int $quality
      * @return boolean
      */
-    function fastImageCopyResampled (&$dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $dst_w, $dst_h, $src_w, $src_h, $quality = 3)
+    static function fastImageCopyResampled (&$dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $dst_w, $dst_h, $src_w, $src_h, $quality = 3)
+
     {
         if (empty($src_image) || empty($dst_image)) {
             return false;
@@ -116,7 +119,8 @@ class CKFinder_Connector_Utils_Misc
      * @param string $filename
      * @return boolean
      */
-    function setMemoryForImage($imageWidth, $imageHeight, $imageBits, $imageChannels)
+    static function setMemoryForImage($imageWidth, $imageHeight, $imageBits, $imageChannels)
+
     {
         $MB = 1048576;  // number of bytes in 1M
         $K64 = 65536;    // number of bytes in 64K
@@ -176,7 +180,8 @@ class CKFinder_Connector_Utils_Misc
      * @param string $val
      * @return int
      */
-    function returnBytes($val)
+    static function returnBytes($val)
+
     {
         $val = trim($val);
         if (!$val) {
@@ -205,7 +210,8 @@ class CKFinder_Connector_Utils_Misc
     * @param array $haystack
     * @return boolean
     */
-    function inArrayCaseInsensitive($needle, $haystack)
+    static function inArrayCaseInsensitive($needle, $haystack)
+
     {
         if (!$haystack || !is_array($haystack)) {
             return false;
@@ -225,7 +231,8 @@ class CKFinder_Connector_Utils_Misc
     * @param string $file
     * @return string
     */
-    function mbBasename($file)
+    static function mbBasename($file)
+
     {
         $explode = explode('/', str_replace("\\", "/", $file));
         return end($explode);
@@ -238,7 +245,8 @@ class CKFinder_Connector_Utils_Misc
     * @param string $string
     * @return boolean
     */
-    function isValidUTF8($string)
+    static function isValidUTF8($string)
+
     {
         if (strlen($string) == 0) {
             return true;
@@ -255,7 +263,8 @@ class CKFinder_Connector_Utils_Misc
     * @param string $filename
     * @return resource
     */
-    function imageCreateFromBmp($filename)
+    static function imageCreateFromBmp($filename)
+
     {
         //20 seconds seems to be a reasonable value to not kill a server and process images up to 1680x1050
         @set_time_limit(20);

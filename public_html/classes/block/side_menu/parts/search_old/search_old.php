@@ -16,7 +16,7 @@ class search_old
 
 {
 
-    function template_include()
+    static function template_include()
 
     {
 
@@ -36,7 +36,7 @@ class search_old
 
     }
 
-    function get_last_search_words($l='')
+    static function get_last_search_words($l='')
 
     {
 
@@ -88,7 +88,7 @@ class search_old
 
     }
 
-    function get_max_search_words($l='')
+    static function get_max_search_words($l='')
 
     {
 
@@ -130,7 +130,7 @@ class search_old
 
     }
 
-    function view($l='')
+    static function view($l='')
 
     {
 

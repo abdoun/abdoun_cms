@@ -2,7 +2,8 @@
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
 class perm
 {
-    function check_login($perm=array('manager'))
+    static function check_login($perm=array('manager'))
+
     {
         if(!empty($_SESSION['user']) && !empty($_SESSION['pass']))
         {
@@ -30,7 +31,8 @@ class perm
     		exit();
     	}
     }
-    function get_id_user()
+    static function get_id_user()
+
     {
         if(!empty($_SESSION['user']) && !empty($_SESSION['pass']))
         {
@@ -49,7 +51,8 @@ class perm
             return false;
         }
     }
-    function get_name_user($id)
+    static function get_name_user($id)
+
     {
         $re=mysql_fetch_array(mysql_query("select user from users where id='$id'"));
         if($re['user']=='')
@@ -61,7 +64,8 @@ class perm
             return $re['user'];
         }    
     }
-    function get_perm_user($id)
+    static function get_perm_user($id)
+
     {
         if($id===false)
         {

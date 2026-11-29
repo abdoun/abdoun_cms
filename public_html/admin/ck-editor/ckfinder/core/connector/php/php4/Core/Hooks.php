@@ -28,7 +28,8 @@ class CKFinder_Connector_Core_Hooks
      * @param array $args
      * @return boolean (true to continue processing, false otherwise)
      */
-    function run($event, $args = array())
+    static function run($event, $args = array())
+
     {
         $config = $GLOBALS['config'];
         if (!isset($config['Hooks'])) {
@@ -155,7 +156,8 @@ class CKFinder_Connector_Core_Hooks
      * @param mixed $callback
      * @return string
      */
-    function _printCallback($callback)
+    static function _printCallback($callback)
+
     {
         if (is_array($callback)) {
             if (is_object($callback[0])) {

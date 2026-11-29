@@ -7,11 +7,13 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class keywords_menu 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
-    function get_url()
+    static function get_url()
+
     {
         $path=str_replace('\\','/',substr(__FILE__,0,-strlen(basename(__FILE__))).'template/');
         $arr=explode('classes',$path);
@@ -21,7 +23,7 @@ class keywords_menu
     {
         $sql='order by hits,id';
        $res=mysql_db::get_records_by_key("select keywords,permission from content where language='$l' and enabled>1 $sql");
-       for($i=0;$i<count($res['keywords']);$i++)
+       for($i=0;$i<count($res['keywords'] ?? array());$i++)
        {
             if($res['permission'][$i]==1)
             {
@@ -60,11 +62,12 @@ class keywords_menu
             if($j>=10)break;
        }
     }
-    function data_cloud($l,& $content='')
+    static function data_cloud($l,& $content='')
+
     {
         $sql='order by hits,id';
        $res=mysql_db::get_records_by_key("select keywords,permission from content where language='$l' and enabled>1 $sql");
-       for($i=0;$i<count($res['keywords']);$i++)
+       for($i=0;$i<count($res['keywords'] ?? array());$i++)
        {
             if($res['permission'][$i]==1)
             {
@@ -104,7 +107,7 @@ class keywords_menu
             if($j>=10)break;
        }
     }
-    function view($l='')
+    static function view($l='')
     {
        $html=self::template_include();
        self::data_cloud($l,$content);
@@ -117,11 +120,12 @@ class keywords_menu
 }
 class keywords_related extends keywords_menu 
 {
-    function data_menu($l,$id='',& $content='')
+    static function data_menu_related($l,$id='',& $content='')
+
     {
         $sql='and id='.$id;
         $res=mysql_db::get_records_by_key("select keywords,permission from content where language='$l' and enabled>1 $sql");
-       for($i=0;$i<count($res['keywords']);$i++)
+       for($i=0;$i<count($res['keywords'] ?? array());$i++)
        {
             if($res['permission'][$i]==1)
             {
@@ -156,11 +160,12 @@ class keywords_related extends keywords_menu
             $content.=' ';
        }
     }
-    function data_cloud($l,$id='',& $content='')
+    static function data_cloud_related($l,$id='',& $content='')
+
     {
         $sql='and id='.$id;
         $res=mysql_db::get_records_by_key("select keywords,permission from content where language='$l' and enabled>1 $sql");
-       for($i=0;$i<count($res['keywords']);$i++)
+       for($i=0;$i<count($res['keywords'] ?? array());$i++)
        {
             if($res['permission'][$i]==1)
             {
@@ -196,11 +201,12 @@ class keywords_related extends keywords_menu
             $content.=' ';
        }
     }
-    function data_related($l,$id='',& $content='')
+    static function data_related($l,$id='',& $content='')
+
     {
         $sql='and id='.$id;
         $res=mysql_db::get_records_by_key("select keywords,permission from content where language='$l' and enabled>1 $sql");
-       for($i=0;$i<count($res['keywords']);$i++)
+       for($i=0;$i<count($res['keywords'] ?? array());$i++)
        {
             if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
             {
@@ -235,10 +241,10 @@ class keywords_related extends keywords_menu
             }            
        }
     }
-    function view($l='')
+    static function view($l='')
     {
-       $html=self::template_include();
-       self::data_cloud($l,'',$content);
+       $html=self::template_include();
+       self::data_cloud_related($l,'',$content);
        $html=str_replace('<title_ />',_TAGS,$html);
        $html=str_replace('<tag />',$content,$html);
        $path=self::get_url();       

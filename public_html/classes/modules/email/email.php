@@ -2,7 +2,8 @@
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
 class email 
 {
-    function send($subject,$from,$name,$to,$body,$file='')
+    static function send($subject,$from,$name,$to,$body,$file='')
+
     {
         $headers = "From:  $from  \n";
         if($file!='')

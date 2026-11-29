@@ -6,7 +6,7 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class marquee 
 {
-    function template_include()
+    static function template_include()
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
@@ -14,11 +14,11 @@ class marquee
     {
         return $Protocol.$_SERVER['HTTP_HOST'].str_replace($_SERVER['DOCUMENT_ROOT'], '', $file);
     }
-    protected function replace_url($tag)
+    protected static function replace_url($tag)
     {
         return str_replace('<url_ />','http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'classes/block/marquee/template/',$tag);
     }
-    protected function data_menu($l,& $content='')
+    protected static function data_menu($l,& $content='')
     {
        $res=mysql_db::get_records_by_key("select 
                                                 a.id,
@@ -37,7 +37,7 @@ class marquee
                                                  order by a.id desc
                                                  limit 10
                                                  ");
-       for($i=0;$i<count($res['id']);$i++)
+       for($i=0;$i<count($res['id'] ?? array());$i++)
        {
             if(empty($res['type'][$i])){$res['type'][$i]=$res['parent_type'][$i];$event='view';}else{$event='0';}
             if($res['permission'][$i]==1)
@@ -61,7 +61,7 @@ class marquee
         //$content.=self::data_menu($l,$res['id'][$i],$content);
        }
     }
-    function view($l='')
+    static function view($l='')
     {
        $html=self::template_include();
        self::data_menu($l,$content);

@@ -2,7 +2,8 @@
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
 class uri
 {
-    public function replace_after_q_mark($uri)
+    public static function replace_after_q_mark($uri)
+
     {
         if(empty($uri))
         {
@@ -35,11 +36,12 @@ class uri
             return $uri;
         }
     }
-    function get_text_uri($string,$pattern='/<a .* href="(.*)"/sU') 
+    static function get_text_uri($string,$pattern='/<a .* href="(.*)"/sU') 
+
     {
         //preg_match_all ('/<a\s+href[^>]+>([^<]+)<\/a>/', $string, $Matches);    
         preg_match_all ($pattern, $string, $Matches);
-        for ($i=0;$i<count($Matches[1]);$i++) 
+        for ($i=0;$i<count($Matches[1] ?? array());$i++) 
         {
             $string = str_replace($Matches[1][$i],self::replace_after_q_mark($Matches[1][$i]), $string);
         }

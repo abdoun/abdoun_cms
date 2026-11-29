@@ -7,7 +7,8 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class search 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
@@ -17,7 +18,8 @@ class search
         $arr=explode('classes',$path);
         return 'classes/'.$arr[1];
     }
-    function get_last_search_words($l='')
+    static function get_last_search_words($l='')
+
     {
         $res=mysql_db::get_records_by_key("select q,results,no from search_words where language='$l' order by search_time desc limit 10");
         foreach($res[q] as $key=>$word)
@@ -27,7 +29,8 @@ class search
         }
         return $html;
     }
-    function get_most_results_search_words($l='')
+    static function get_most_results_search_words($l='')
+
     {
         $res=mysql_db::get_records_by_key("select q,results,no from search_words where language='$l' order by results desc limit 10");
         foreach($res[q] as $key=>$word)
@@ -37,7 +40,8 @@ class search
         }
         return $html;
     }
-    function get_max_search_words($l='')
+    static function get_max_search_words($l='')
+
     {
         $res=mysql_db::get_records_by_key("select q,results,no from search_words where language='$l' order by no desc limit 10");
         foreach($res[q] as $key=>$word)
@@ -47,7 +51,7 @@ class search
         }
         return $html;
     }
-    function view($l='')
+    static function view($l='')
     {
        $html=self::template_include();
        $html=str_replace('<dir_tag />',_DIR,$html);

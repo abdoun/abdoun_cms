@@ -219,7 +219,7 @@ class questionair
               print('</td></tr>');
           }
           $res=mysql_db::get_records_by_key("select * from questions where `form`='".$this->params['forms']."' and enabled>1 order by ordered asc");
-          if(count($res[id])<1){die('');}
+          if(count($res[id] ?? array())<1){die('');}
           foreach($res[id] as $key=>$value)
           {
             if($key%2==0){$bg='bgcolor="#C0C0C0"';}else{$bg='bgcolor="#f0f0f0"';}

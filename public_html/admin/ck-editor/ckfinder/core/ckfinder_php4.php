@@ -192,7 +192,8 @@ class CKFinder
 	}
 
 	// Static "SetupCKEditor".
-	function SetupCKEditor( &$editorObj, $basePath = CKFINDER_DEFAULT_BASEPATH, $imageType = null, $flashType = null )
+	static function SetupCKEditor( &$editorObj, $basePath = CKFINDER_DEFAULT_BASEPATH, $imageType = null, $flashType = null )
+
 	{
 		if ( empty( $basePath ) )
 			$basePath = CKFINDER_DEFAULT_BASEPATH ;

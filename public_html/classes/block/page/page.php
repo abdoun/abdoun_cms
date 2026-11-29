@@ -7,17 +7,20 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class page 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
-    function get_url($folder='')
+    static function get_url($folder='')
+
     {
         $path=str_replace('\\','/',substr(__FILE__,0,-strlen(basename(__FILE__))).$folder.'/');
         $arr=explode('classes',$path);
         return 'classes/'.$arr[1];
     }
-    function view($l)
+    static function view($l)
+
     {
        $html=self::template_include();
        if(!empty($_GET['page']))

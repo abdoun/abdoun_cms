@@ -13,7 +13,8 @@ class mysql_db
         mysql_query("SET character_set_server=utf8");
         mysql_select_db($dbname) or die(mysql_error());
     }
-    public function get_records($query)
+    public static function get_records($query)
+
     {
        //$query=mysql_real_escape_string($query);
        //print($query.'<br />');
@@ -34,7 +35,8 @@ class mysql_db
     	 return false;
     	}
     }
-    public function get_records_to_row($query)
+    public static function get_records_to_row($query)
+
     {
        //$query=mysql_real_escape_string($query);
        $re=mysql_query("$query")or print(mysql_error()." 19 ");
@@ -51,7 +53,8 @@ class mysql_db
     	 return false;
     	}
     }
-    public function get_records_by_key($query)
+    public static function get_records_by_key($query)
+
     {
         //print("$query<br />");
         //$query=mysql_real_escape_string($query);
@@ -104,7 +107,8 @@ class mysql_db
     	 return false;
     	}
     }
-    public function maxx($table,$field,$query='')
+    public static function maxx($table,$field,$query='')
+
     {
         $table=mysql_real_escape_string($table);
         $field=mysql_real_escape_string($field);
@@ -112,7 +116,8 @@ class mysql_db
          $no=mysql_fetch_row(mysql_query("select max($field) from $table $query"));//print("select max($field) from $table $query");
          return $no[0]+1;
     }
-    public function get_rec_no($table)
+    public static function get_rec_no($table)
+
     {
         //$table=mysql_real_escape_string($table);
 	   $resultrec=mysql_query("select count(*) from $table") or die(mysql_error());
@@ -127,7 +132,8 @@ class mysql_db
 				return $resrec[0];
 			} 
     }
-    public function delete_rec($table,$id,$query='')
+    public static function delete_rec($table,$id,$query='')
+
     {
         $table=mysql_real_escape_string($table);
         $id=mysql_real_escape_string($id);
@@ -149,7 +155,8 @@ class mysql_db
             return false;
         }
     }
-    public function add_edit_rec($table,$arr,$id='',$query='')
+    public static function add_edit_rec($table,$arr,$id='',$query='')
+
     {
         $table=mysql_real_escape_string($table);
         $id=mysql_real_escape_string($id);
@@ -190,7 +197,8 @@ class mysql_db
             return false;
         }
     }
-    public function exec_query($query)
+    public static function exec_query($query)
+
     {
         if(!empty($query))
         {
@@ -203,7 +211,8 @@ class mysql_db
             return false;
         }
     }
-    public function remove_from_array($arr,$element)
+    public static function remove_from_array($arr,$element)
+
     {
         if(is_array($arr) && !empty($element))
         {
@@ -221,9 +230,16 @@ class mysql_db
             return false;
         }
     }
-    public function close()
-    {
-        mysql_close($this->link);
+    public static function records($query)
+    {
+        $res = mysql_query('select count(*) from '.$query);
+        $row = mysql_fetch_row($res);
+
+        return $row ? (int) $row[0] : 0;
+    }
+    public function close()
+    {
+        mysql_close($this->link);
     }
     //function __destruct()
 //    {

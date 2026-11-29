@@ -35,7 +35,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $path2 scecond path
      * @return string
      */
-    function combinePaths($path1, $path2)
+    static function combinePaths($path1, $path2)
+
     {
         if (is_null($path1))  {
             $path1 = "";
@@ -77,7 +78,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $fileName
      * @return boolean
      */
-    function checkFileName($fileName)
+    static function checkFileName($fileName)
+
     {
         if (is_null($fileName) || !strlen($fileName) || substr($fileName,-1,1)=="." || false!==strpos($fileName, "..")) {
             return false;
@@ -98,7 +100,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $path
      * @return boolean
      */
-    function unlink($path)
+    static function unlink($path)
+
     {
         /*    make sure the path exists    */
         if(!file_exists($path)) {
@@ -137,7 +140,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @access public
      * @param $directory directory name
     */
-    function php4_scandir($directory)
+    static function php4_scandir($directory)
+
     {
         if (!is_dir($directory) || (false === $fh = @opendir($directory))) {
             return false;
@@ -161,7 +165,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $fileName
      * @return string
      */
-    function getFileNameWithoutExtension($fileName)
+    static function getFileNameWithoutExtension($fileName)
+
     {
         $dotPos = strrpos( $fileName, '.' );
         if (false === $dotPos) {
@@ -179,7 +184,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $fileName
      * @return string
      */
-    function getExtension( $fileName )
+    static function getExtension( $fileName )
+
     {
         $dotPos = strrpos( $fileName, '.' );
         if (false === $dotPos) {
@@ -197,7 +203,8 @@ class CKFinder_Connector_Utils_FileSystem
 	 * @param string $filename
 	 * @return boolean
 	 */
-    function readfileChunked($filename)
+    static function readfileChunked($filename)
+
     {
         $chunksize = 1024 * 10; // how many bytes per chunk
 
@@ -233,7 +240,8 @@ class CKFinder_Connector_Utils_FileSystem
     * @author Andreas Gohr <andi@splitbrain.org>
     * @see http://sourceforge.net/projects/phputf8/
     */
-    function convertToAscii($str)
+    static function convertToAscii($str)
+
     {
         static $UTF8_LOWER_ACCENTS = NULL;
         static $UTF8_UPPER_ACCENTS = NULL;
@@ -299,7 +307,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $fileName
      * @return string
      */
-    function convertToFilesystemEncoding($fileName)
+    static function convertToFilesystemEncoding($fileName)
+
     {
         $_config =& CKFinder_Connector_Core_Factory::getInstance("Core_Config");
         $encoding = $_config->getFilesystemEncoding();
@@ -342,7 +351,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $fileName
      * @return string
      */
-    function convertToConnectorEncoding($fileName)
+    static function convertToConnectorEncoding($fileName)
+
     {
         $_config =& CKFinder_Connector_Core_Factory::getInstance("Core_Config");
         $encoding = $_config->getFilesystemEncoding();
@@ -409,7 +419,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param int $mode
      * @return boolean
      */
-    function createDirectoryRecursively($dir)
+    static function createDirectoryRecursively($dir)
+
     {
         if (is_dir($dir)) {
             return true;
@@ -458,7 +469,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $filePath absolute path to file
      * @return boolean
     */
-    function detectHtml($filePath)
+    static function detectHtml($filePath)
+
     {
         $fp = @fopen($filePath, 'rb');
         if ( $fp === false || !flock( $fp, LOCK_SH ) ) {
@@ -520,7 +532,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param integer $detectionLevel 0 = none, 1 = use getimagesize for images, 2 = use DetectHtml for images
      * @return boolean
     */
-    function isImageValid($filePath, $extension)
+    static function isImageValid($filePath, $extension)
+
     {
         if (!@is_readable($filePath)) {
             return -1;
@@ -567,7 +580,8 @@ class CKFinder_Connector_Utils_FileSystem
      * @param string $serverPath
      * @return boolean
      */
-    function hasChildren($serverPath)
+    static function hasChildren($serverPath)
+
     {
         if (!is_dir($serverPath) || (false === $fh = @opendir($serverPath))) {
             return false;

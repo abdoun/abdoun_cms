@@ -6,7 +6,8 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class header_menu 
 {
-    function auto_view($folder)
+    static function auto_view($folder)
+
     {
         $arr=inclusion::get_name_classes_folder($folder);
         $return='<ul class="art-hmenu">';
@@ -26,7 +27,7 @@ class header_menu
 }
 class extra_header_menu extends header_menu
 {
-	function auto_view($folder='')
+	static function auto_view($folder='')
     {
         $return=parent::auto_view($folder);
 	    $return.='<table width="100%">';

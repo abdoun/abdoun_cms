@@ -48,7 +48,7 @@ class login
 
     }
 
-    protected function template_include()
+    protected static function template_include()
 
     {
 
@@ -68,7 +68,7 @@ class login
 
     }
 
-    protected function browse($l='')
+    protected static function browse($l='')
 
     {
 
@@ -166,7 +166,7 @@ class login
 
     }
 
-    protected function browse_for_user($l='')
+    protected static function browse_for_user($l='')
 
     {
 
@@ -210,7 +210,7 @@ class login
 
     }
 
-    function view($l='')
+    static function view($l='')
 
     {
 
@@ -270,7 +270,7 @@ class login
 
     {
 
-        	if(empty($this->post['username']) || ereg("^ +",trim($this->post['username'])))
+        	if(empty($this->post['username']) || preg_match('/^ +/',trim($this->post['username'])))
 
 			{
 
@@ -278,7 +278,7 @@ class login
 
 			}
 
-			elseif(empty($this->post['password']) || ereg("^ +",trim($this->post['password'])))
+			elseif(empty($this->post['password']) || preg_match('/^ +/',trim($this->post['password'])))
 
 			{
 

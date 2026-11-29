@@ -7,11 +7,13 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class side_menu 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
-    function view($l='')
+    static function view($l='')
+
     {
        $html=self::template_include();
        inclusion::include_classes_folder(substr(__FILE__,0,-strlen(basename(__FILE__))).'/parts');

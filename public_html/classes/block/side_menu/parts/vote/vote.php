@@ -48,7 +48,7 @@ class vote
 
     }
 
-    protected function template_include()
+    protected static function template_include()
 
     {
 
@@ -68,13 +68,13 @@ class vote
 
     }
 
-    protected function browse($l='')
+    protected static function browse($l='')
 
     {
 
        $res=mysql_db::get_records_by_key("select * from vote where siteId='".$l."' and enabled=2 limit 1");
 
-       if(count($res['id'])>0)
+       if(count($res['id'] ?? array())>0)
 
        {
 
@@ -168,13 +168,13 @@ class vote
 
     }
 
-    function view($l='')
+    static function view($l='')
 
     {
 
        $res=mysql_db::get_records_by_key("select * from vote where siteId='".$l."' and enabled=2 limit 1");
 
-       if(count($res['id'])>0)
+       if(count($res['id'] ?? array())>0)
 
        {
 
@@ -229,7 +229,7 @@ class vote
 
 		{
 
-			if(empty($this->post['answerr']) || ereg("^ +",trim($this->post['answerr'])))
+			if(empty($this->post['answerr']) || preg_match('/^ +/',trim($this->post['answerr'])))
 
 			{
 
@@ -303,7 +303,7 @@ class vote
 
        $res=mysql_db::get_records_by_key("select * from vote where siteId='".$this->get['l']."' and enabled=2 limit 1");
 
-       if(count($res['id'])>0)
+       if(count($res['id'] ?? array())>0)
 
        {
 

@@ -7,21 +7,24 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class main_menu 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
-    function get_url()
+    static function get_url()
+
     {
         $path=str_replace('\\','/',substr(__FILE__,0,-strlen(basename(__FILE__))).'template/');
         $arr=explode('classes',$path);
         return 'classes/'.$arr[1];
     }
-    protected function data_menu($l,$parent='',& $content='')
+    protected static function data_menu($l,$parent='',& $content='')
+
     {
        $res=mysql_db::get_records_by_key("select id,title,`type`,menu,permission,descr from content where enabled>1 and menu='2' and language='$l' and `type`<>'' and parent='$parent' order by ordered");
-       //echo count($res[id]).'<br />';
-       if(count($res[id])>0)
+       //echo count($res[id] ?? array()).'<br />';
+       if(count($res[id] ?? array())>0)
        {
         if($parent=='')
         {
@@ -38,7 +41,7 @@ class main_menu
        {
         $tag=false;
        }
-       for($i=0;$i<count($res['id']);$i++)
+       for($i=0;$i<count($res['id'] ?? array());$i++)
        {
             $no=mysql_db::get_rec_no("content where parent='".$res[id][$i]."' and enabled>1 and menu='2' and language='$l' and `type`<>''");
             if($no>0)
@@ -51,7 +54,7 @@ class main_menu
             }
             $sons=mysql_db::get_records("select id from content where parent='".$res[id][$i]."' and type='' and enabled>1 and language='$l'");
             //print_r($sons);
-            if($_GET['id']==$res[id][$i] || in_array($_GET['id'],$sons[0]))
+            if($_GET['id']==$res[id][$i] || (is_array($sons[0]) && in_array($_GET['id'],$sons[0])))
             {
                 $selected=' class="active"';
                 //$content.='<script type="text/javascript">';
@@ -113,7 +116,8 @@ class main_menu
         $content.='</ul>';
        }
     }
-    protected function show_grand_father($id,& $content='')
+    protected static function show_grand_father($id,& $content='')
+
     {
         $pa=mysql_db::get_records_by_key("select parent from content where id='$id'");
         $content.='<script type="text/javascript">';
@@ -124,7 +128,7 @@ class main_menu
             $content.=self::show_grand_father($pa[parent][0],$content);
         }
     }
-    function view($l='')
+    static function view($l='')
     {
        $html=self::template_include();
        self::data_menu($l,'',$content);

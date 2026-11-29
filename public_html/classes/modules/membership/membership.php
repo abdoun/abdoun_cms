@@ -2,7 +2,8 @@
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
 class membership 
 {
-    public function get_id($username='')
+    public static function get_id($username='')
+
     {
         if($username=='')
         {
@@ -25,7 +26,8 @@ class membership
             return false;
         }
     }
-    public function content_member($content,$username='')
+    public static function content_member($content,$username='')
+
     {//print($_SESSION['username'].'<br />');
         if($username=='')
         {
@@ -51,7 +53,8 @@ class membership
         }
         return false;
     }
-    public function forms_member($form,$username='')
+    public static function forms_member($form,$username='')
+
     {//print($_SESSION['username'].'<br />');
         if($username=='')
         {

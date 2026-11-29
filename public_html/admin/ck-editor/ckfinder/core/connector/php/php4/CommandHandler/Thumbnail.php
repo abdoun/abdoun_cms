@@ -136,7 +136,8 @@ class CKFinder_Connector_CommandHandler_Thumbnail extends CKFinder_Connector_Com
      * @static
      * @access public
      */
-    function createThumb($sourceFile, $targetFile, $maxWidth, $maxHeight, $quality, $preserverAspectRatio, $bmpSupported = false)
+    static function createThumb($sourceFile, $targetFile, $maxWidth, $maxHeight, $quality, $preserverAspectRatio, $bmpSupported = false)
+
     {
         $sourceImageAttr = @getimagesize($sourceFile);
         if ($sourceImageAttr === false) {
@@ -298,7 +299,8 @@ class CKFinder_Connector_CommandHandler_Thumbnail extends CKFinder_Connector_Com
      * @static
      * @access public
      */
-    function getAspectRatioSize($maxWidth, $maxHeight, $actualWidth, $actualHeight)
+    static function getAspectRatioSize($maxWidth, $maxHeight, $actualWidth, $actualHeight)
+
     {
         $oSize = array("Width"=>$maxWidth, "Height"=>$maxHeight);
 

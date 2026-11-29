@@ -79,14 +79,14 @@ class investors
         form::close_form();
         print('<table>');
         print('<tr bgcolor="#969696"><td>'._NAME.'</td><td>'._COMPANY.'</td><td>'._COMPANY_ACTIVITY.'</td><td>'._EMAIL.'</td><td>'._WEBSITE.'</td><td></td></tr>');
-        for($i=0;$i<count($res['id']);$i++)
+        for($i=0;$i<count($res['id'] ?? array());$i++)
         {
             print('<tr bgcolor="#f0f0f0"><td>'.$res['name'][$i].'</td><td>'.$res['company'][$i].'</td><td>'.$res['activity'][$i].'</td><td>'.$res['email'][$i].'</td><td><a href="'.$res['website'][$i].'" target="_blank">'.$res['website'][$i].'</a></td><td><a href="page_'.$this->get['l'].'_'.$res['id'][$i].'_investors_investors_'.$this->get['brand'].'_view_'.clean::clean_url($res['company'][$i]).'">'._VIEW.'</a></td></tr>');
         }
-        print('<tr bgcolor="#969696"><td>'.count($num['id']).'</td><td colspan="5">');
-        if(count($num['id'])>10)
+        print('<tr bgcolor="#969696"><td>'.count($num['id'] ?? array()).'</td><td colspan="5">');
+        if(count($num['id'] ?? array())>10)
         {
-            for($i=0;$i<count($num['id']);$i+=10)
+            for($i=0;$i<count($num['id'] ?? array());$i+=10)
             {
                 $page[$i]=$j++;
             }
@@ -128,7 +128,7 @@ class investors
         $content.=_TRADE_REC_NO.': '.$res['trade_rec_no'][0].'<br />';
         $content.=_INDUST_REC_NO.': '.$res['indust_rec_no'][0].'<br />';
         $content.=_MANAGE_LICENSE.': '.$res['manage_license'][0].'<br />';
-        box::box_border($content);
+        block_::box_border($content);
         
         $content = ob_get_contents();
         ob_end_clean();        

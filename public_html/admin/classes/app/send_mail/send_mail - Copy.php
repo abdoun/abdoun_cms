@@ -134,7 +134,7 @@ class send_mail
                 if(!empty($this->post['position'.$key]))
                 {
                     $to=mysql_db::get_records_by_key("select AES_DECRYPT(email,'".Allconstants::_KEY."') as email from membership where position like '%".$this->post['position'.$key].",%'");
-                    for($i=0;$i<count($to['email']);$i++)
+                    for($i=0;$i<count($to['email'] ?? array());$i++)
                     {
                         email::send($this->post['subject'],'info@rlc-damascus.com','مكتب العضوية - مجلس قيادة الثورة في دمشق',$to['email'][$i],$this->post['body']);
                     }
@@ -143,7 +143,7 @@ class send_mail
             if(!empty($this->post['type_2']))
             {
                 $to=mysql_db::get_records_by_key("select AES_DECRYPT(email,'".Allconstants::_KEY."') as email from membership where type_='".$this->post['type_2']."'");
-                for($i=0;$i<count($to['email']);$i++)
+                for($i=0;$i<count($to['email'] ?? array());$i++)
                 {
                     email::send($this->post['subject'],'info@rlc-damascus.com','مكتب العضوية - مجلس قيادة الثورة في دمشق',$to['email'][$i],$this->post['body']);
                 }
@@ -151,7 +151,7 @@ class send_mail
             if(!empty($this->post['type_3']))
             {
                 $to=mysql_db::get_records_by_key("select AES_DECRYPT(email,'".Allconstants::_KEY."') as email from membership where type_='".$this->post['type_3']."'");
-                for($i=0;$i<count($to['email']);$i++)
+                for($i=0;$i<count($to['email'] ?? array());$i++)
                 {
                     email::send($this->post['subject'],'info@rlc-damascus.com','مكتب العضوية - مجلس قيادة الثورة في دمشق',$to['email'][$i],$this->post['body']);
                 }

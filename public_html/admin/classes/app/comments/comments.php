@@ -56,7 +56,7 @@ class comments
     protected function get_content_array()
     {
         $re=mysql_db::get_records_by_key("select id from content");
-        for($i=0;$i<count($re['id']);$i++)
+        for($i=0;$i<count($re['id'] ?? array());$i++)
         {
             ob_start();
             $this->get_content($re['id'][$i]);

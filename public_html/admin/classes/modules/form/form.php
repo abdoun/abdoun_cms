@@ -2,7 +2,8 @@
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
 class form 
 {
-    function open_form($name,$action,$method='post',$plus='')
+    static function open_form($name,$action,$method='post',$plus='')
+
     {
       ?>
     <form name="<?php print($name);?>" method="<?php print($method);?>" action="<?php print($action);?>" <?php print($plus);?>>
@@ -38,11 +39,13 @@ class form
     </script>
       <?php
     }
-    function close_form()
+    static function close_form()
+
     {  
      ?></form><?php 
     }
-    function add_input($name,$type,$caption='',$value='',$plus='')
+    static function add_input($name,$type,$caption='',$value='',$plus='')
+
     {
       print($caption." ");
       if($type=='textarea')
@@ -64,7 +67,8 @@ class form
     	  ?><input type="<?php print($type);?>" <?=$value;?> name="<?php print($name);?>" <?php print($plus);?> /><?php
     	}
     }
-    function add_select($name,$arr,$selected='',$size='',$caption='',$plus='')
+    static function add_select($name,$arr,$selected='',$size='',$caption='',$plus='')
+
     {
     	print($caption." ");
     	?>
@@ -77,7 +81,8 @@ class form
     	</select>
     	<?php
     }	
-    function add_select_multiple($name,$arr,$selected='',$size='',$caption='',$plus='')
+    static function add_select_multiple($name,$arr,$selected='',$size='',$caption='',$plus='')
+
     {
     	print($caption." ");//print_r($selected);
     	?>

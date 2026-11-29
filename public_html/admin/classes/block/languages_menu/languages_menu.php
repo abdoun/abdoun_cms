@@ -6,7 +6,7 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class languages_menu 
 {
-    function view()
+    static function view()
     {
         $return='<select onchange="location.href=\'?l=\'+this.value">';
         $folder=dir('language');
@@ -25,7 +25,7 @@ class languages_menu
        $return.='</select>';
        return $return;
 	}
-    function set()
+    static function set()
     {
         if(!empty($_GET['l']))
         {

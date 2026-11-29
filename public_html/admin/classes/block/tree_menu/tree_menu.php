@@ -7,7 +7,7 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class tree_menu
 {
-	function menu($iid='',$nbsp=0,$id_show="")
+	static function menu($iid='',$nbsp=0,$id_show="")
     {
     	//$sql="select id,title,`type`,`parent`,`language` from content where `type`<>'' and `type`<>'body' and `type`<>'ext' and `type`<>'image' and `parent`='$iid' order by ordered";
         $sql="select id,title,`type`,`parent`,`language` from content where `parent`='$iid' and `type`<>'' and (`type`='sec' || `type`='news' || `type`='books' || `type`='vedio' || `type`='pro' || `type`='sound') order by language desc,ordered";
@@ -39,7 +39,7 @@ class tree_menu
         	<?php //self::get_ids($resul1[id]);?>
         	</script><?php			 
     }
-    function get_ids($id)
+    static function get_ids($id)
     {
       $re=mysql_query("select id from content where `parent`='$id' and `type`<>''")or print(mysql_error()." 167 ");
       while($res=mysql_fetch_row($re))

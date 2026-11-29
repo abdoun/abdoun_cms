@@ -6,21 +6,23 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class header_menu 
 {
-    function template_include()
+    static function template_include()
+
     {
         return inclusion::get_include_file(substr(__FILE__,0,-strlen(basename(__FILE__))).'/template/tpl.html');
     }
-    function view($l)
+    static function view($l)
+
     {
        $html=self::template_include();
        $lang=mysql_db::get_records_by_key("select id,name,shortcut,description from languages where enabled>1");
-       for($i=0;$i<count($lang['id']);$i++)
+       for($i=0;$i<count($lang['id'] ?? array());$i++)
        {
         if($lang['id'][$i]==$l){$class=' class="active"';}else{$class='';}
         $content.='<li><a title="'.$lang['description'][$i].'" '.$class.' href="?l='.$lang['id'][$i].'&title='.clean::clean_url($lang['name'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$lang['name'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
        }
        $res=mysql_db::get_records_by_key("select id,title,`type`,permission,descr from content where enabled>1 and language='$l' and `type`<>'' and header_menu='2' order by ordered");
-       for($i=0;$i<count($res['id']);$i++)
+       for($i=0;$i<count($res['id'] ?? array());$i++)
        {
             if($res['id'][$i]==$_GET['id']){$class=' class="active"';}else{$class='';}
            if($res['permission'][$i]==1)
@@ -45,7 +47,7 @@ class header_menu
     {
         $html='<div style="padding:5px;text-align:right;"><strong><tag /></strong></div>';
        $lang=mysql_db::get_records_by_key("select id,name,shortcut from languages where enabled=2");
-       for($i=0;$i<count($lang['id']);$i++)
+       for($i=0;$i<count($lang['id'] ?? array());$i++)
        {
         if($lang['id'][$i]==$l){$class=' style="color:#f78d20;text-decoration: none;"';}else{$class=' style="color:#0072bc;text-decoration: none;"';}
         $content.=' &nbsp; <a '.$class.' href="_'.$lang['id'][$i].'_0_'.clean::clean_url($lang['name'][$i]).'">'.$lang['name'][$i].'</a> &nbsp; ';

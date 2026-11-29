@@ -11,17 +11,19 @@ class embed
             }
         return $string;
     }
-    function get_text_hyper($string,$pattern='/<a.*>(.*)<\/a>/sU') 
+    static function get_text_hyper($string,$pattern='/<a.*>(.*)<\/a>/sU') 
+
     {
         //preg_match_all ('/<a\s+href[^>]+>([^<]+)<\/a>/', $string, $Matches);    
         preg_match_all ($pattern, $string, $Matches);
-        for ($i=0;$i<count($Matches[1]);$i++) 
+        for ($i=0;$i<count($Matches[1] ?? array());$i++) 
         {
             $string = str_replace($Matches[0][$i], $Matches[1][$i], $string);
         }
         return $string;
     }
-    function formatUrlsInText($text)
+    static function formatUrlsInText($text)
+
     {
         $reg_exUrl = "/(http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?/";
         preg_match_all($reg_exUrl, $text, $matches);
@@ -34,7 +36,8 @@ class embed
         }
         return $text;            
     }
-    function youtube($string,$autoplay=0,$width=640,$height=480)
+    static function youtube($string,$autoplay=0,$width=640,$height=480)
+
     {
     //preg_match('#(v\/|watch\?v=)([\w\-]+)#', $string, $match);
       return preg_replace(
@@ -42,13 +45,15 @@ class embed
         "<div align=\"center\"><iframe title=\"YouTube video player\" width=\"$width\" height=\"$height\" src=\"https://www.youtube.com/embed/$match[2]?autoplay=$autoplay\" frameborder=\"0\" allowfullscreen></iframe></div>",
         $string);
     }
-    function youtube_($string,$autoplay=0,$width=640,$height=480)
+    static function youtube_($string,$autoplay=0,$width=640,$height=480)
+
     {
         preg_match('#(?:https://)?(?:http://)?(?:www\.)?(?:youtube\.com/(?:v/|watch\?v=)|youtu\.be/)([\w-]+)(?:\S+)?#', $string, $match);
         $embed = '<div align="center"><iframe title="YouTube video player" width="'.$width.'" height="'.$height.'" src="https://www.youtube.com/embed/'.$match[1].'?autoplay=$autoplay" frameborder="0" allowfullscreen></iframe></div>';
         return str_replace($match[0], $embed, $string);
     }
-    function _youtube_($string,$autoplay=0,$width=640,$height=480)
+    static function _youtube_($string,$autoplay=0,$width=640,$height=480)
+
     {
         $string=str_replace('<br />',' <br />',$string);
         $string=str_replace('</p>',' </p>',$string);
@@ -63,14 +68,15 @@ class embed
         }
         return $string;
     }
-    function album($string)//[flagallery gid=74 name=Gallery]
+    static function album($string)//[flagallery gid=74 name=Gallery]
+
     {
         preg_match_all('/\[flagallery gid=(.*) name=Gallery\]/sU', $string, $match,PREG_PATTERN_ORDER);
         foreach($match[0] as $key=>$value)
         {
             $res=mysql_db::get_records_by_key("select path,title from wp_flag_gallery where gid='".$match[1][$key]."'");
             $pics=mysql_db::get_records_by_key("select pid,filename from wp_flag_pictures where galleryid='".$match[1][$key]."'");
-             if(count($pics['filename'])>0)
+             if(count($pics['filename'] ?? array())>0)
              {
                 $embed='<table width="680" border="0" bgcolor="#000000" align="center"><tr><th colspan="3" style="color:#fff;">'.$res['title'][0].'</th></tr><tr>';
                 $k=1;
@@ -90,7 +96,7 @@ class embed
     function album_old($string)//[flagallery gid=74 name=Gallery]
     {
         preg_match_all('/\[flagallery gid=(.*) name=Gallery\]/sU', $string, $match,PREG_PATTERN_ORDER);
-        if(count($match[0])>0)
+        if(count($match[0] ?? array())>0)
         {
             ?><!--<script type='text/javascript' src='http://www.rlcdamascus.com/wp-includes/js/jquery/jquery.js?ver=1.7.2'></script>-->
             <script type='text/javascript' src='http://www.rlcdamascus.com/wp-content/plugins/nextgen-scrollgallery/scrollGallery/js/mootools-core-1.3.2-full-compat.js?ver=1.3.2'></script>
@@ -166,7 +172,8 @@ class embed
         }
         return $string;
     }
-    function view_album($string)
+    static function view_album($string)
+
     {
         preg_match_all('/\[album\](.*)\[\/album\]/sU', $string, $match,PREG_PATTERN_ORDER);
         foreach($match[0] as $key=>$value)
@@ -201,13 +208,15 @@ class embed
         }
         return $string;
     }
-    function clean_scratch($string)
+    static function clean_scratch($string)
+
     {
         $string=str_replace('<wbr>','',$string);
         $string=str_replace('</wbr>','',$string);
         return $string;
     }
-    function embed_($text='')
+    static function embed_($text='')
+
     {
         if(empty($text))
         {
@@ -222,7 +231,8 @@ class embed
             return $text;
         }
     }
-    function embed_news($text='')
+    static function embed_news($text='')
+
     {
         if(empty($text))
         {
@@ -242,7 +252,8 @@ class embed
             return $text;
         }
     }
-    function embed_rep($text='')
+    static function embed_rep($text='')
+
     {
         if(empty($text))
         {

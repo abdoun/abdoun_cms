@@ -16,7 +16,7 @@ class ads
 
 {
 
-    function template_include()
+    static function template_include()
 
     {
 
@@ -24,7 +24,7 @@ class ads
 
     }
 
-    function get_url()
+    static function get_url()
 
     {
 
@@ -36,7 +36,7 @@ class ads
 
     }
 
-    protected function data_menu($l,& $content='')
+    protected static function data_menu($l,& $content='')
 
     {
 
@@ -72,7 +72,7 @@ class ads
 
                                                  ");
 
-       for($i=0;$i<count($res['id']);$i++)
+       for($i=0;$i<count($res['id'] ?? array());$i++)
 
        {
 
@@ -116,7 +116,7 @@ class ads
 
     }
 
-    function view($l='')
+    static function view($l='')
 
     {
 

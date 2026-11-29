@@ -81,7 +81,7 @@ class content
         $arr=explode('classes',$path);
         return 'classes/'.$arr[1];
     }
-    protected function get_fathers($id=1,$l=1,& $title_='')
+    protected function get_fathers($id=1,$l=1,& $title_=array())
     {
       $res=mysql_fetch_array(mysql_query("select parent,title,id,type from content where id='$id' and enabled>1 and language='$l'"));
       if($res['type']=='')
@@ -313,7 +313,7 @@ class body extends content
                     <a class="addthis_counter addthis_pill_style"></a>
                     </div><!-- AddThis Button END -->';
         }
-        keywords_related::data_menu($this->params['l'],$res['id'][0],$keyword);
+        keywords_related::data_menu_related($this->params['l'],$res['id'][0],$keyword);
         keywords_related::data_related($this->params['l'],$res['id'][0],$related);
         block_::box_border($res['body'][0].'<hr />'.$keyword.'<br />'.$share.'<br /><br />'.$related);
         //print($res['body'][0]);
@@ -534,7 +534,7 @@ class vedio extends content
             print('</span>');
             print(' <span>'.$resu[descr][0].'</span>');
             //print('<table width="90%"><tr>');
-            for($i=0;$i<count($res['id']);$i++)
+            for($i=0;$i<count($res['id'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -669,7 +669,7 @@ class vedio extends content
                 echo embed::embed_($res['body'][0]);
             }
             print('<br /><br />');
-            keywords_related::data_menu($this->params['l'],$res['id'][0],$keyword);
+            keywords_related::data_menu_related($this->params['l'],$res['id'][0],$keyword);
             keywords_related::data_related($this->params['l'],$res['id'][0],$related);
             block_::box_border($res[descr][0].'<br />'.$keyword.'<br />'.$share.'<br /><hr />'.$related);
             if($res['is_control'][0]==2 && !$this->params['main'])
@@ -866,7 +866,7 @@ class sections extends books
         $last_chr=substr($resu['body'][0],-1);
         if($last_chr==''){$resu['body'][0]=substr($resu['body'][0],-1);}
         $res=mysql_db::get_records_by_key("select a.id,a.title,a.icon,a.language,a.descr,a.permission,a._date,a._author,a._file,a.`type` from content as a where a.id in (".$resu['body'][0].") and a.enabled>1 and a.`type`<>''");
-        $no=count($res['id']);
+        $no=count($res['id'] ?? array());
         $this->fc($resu,$no,$res);        
         ///
         $content = ob_get_contents();
@@ -977,7 +977,7 @@ class news extends content
             //print('<a  href="rss.php?l='.$this->params['l'].'&id='.$resu[id][0].'"><img src="images/rssicon.png" align="'._ALIGN_.'" height="20" title="rss" alt="RSS" border="0" /></a> <span>'.$resu[descr][0].'</span>');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-                for($i=0;$i<count($res['id']);$i++)
+                for($i=0;$i<count($res['id'] ?? array());$i++)
                 {
                     if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                     {
@@ -1021,7 +1021,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-                for($i=0;$i<count($res['id']);$i++)
+                for($i=0;$i<count($res['id'] ?? array());$i++)
                 {
                     if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                     {
@@ -1067,7 +1067,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1123,7 +1123,7 @@ class news extends content
             if(!$this->params['main']){print('<span>'.$resu[descr][0].'</span>');}
             //$box=$this->template_include('boxes.html');
             $u=1;
-            for($i=0;$i<count($res['id']);$i++)
+            for($i=0;$i<count($res['id'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1177,7 +1177,7 @@ class news extends content
             //$box=$this->template_include('boxes.html');
             $u=1;
             $content='<div style="float:'._ALIGN.';height:180px;width:320px;overflow: hidden;border:0px solid #ccc;border-left-width:1px;text-align:justify;padding:5px;">';
-            for($i=0;$i<count($res['id']);$i++)
+            for($i=0;$i<count($res['id'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1236,7 +1236,7 @@ class news extends content
             //$box=$this->template_include('boxes.html');
             $content='<table width="100%" border="0"><tr>';
             $u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1296,7 +1296,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1369,7 +1369,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1440,7 +1440,7 @@ class news extends content
             //print('<a  href="rss.php?l='.$this->params['l'].'&id='.$resu[id][0].'"><img src="images/rssicon.png" align="'._ALIGN_.'" height="20" title="rss" alt="RSS" border="0" /></a> <span>'.$resu[descr][0].'</span>');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-                for($i=0;$i<count($res['id']);$i++)
+                for($i=0;$i<count($res['id'] ?? array());$i++)
                 {
                     if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                     {
@@ -1484,7 +1484,7 @@ class news extends content
             //print('<a  href="rss.php?l='.$this->params['l'].'&id='.$resu[id][0].'"><img src="images/rssicon.png" align="'._ALIGN_.'" height="20" title="rss" alt="RSS" border="0" /></a> <span>'.$resu[descr][0].'</span>');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-                for($i=0;$i<count($res['id']);$i++)
+                for($i=0;$i<count($res['id'] ?? array());$i++)
                 {
                     if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                     {
@@ -1529,7 +1529,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             $u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1586,7 +1586,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             //$u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1643,7 +1643,7 @@ class news extends content
             $box=$this->template_include('boxes.html');
             print('<table width="100%" border="0"><tr>');
             //$u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1700,7 +1700,7 @@ class news extends content
             $box='<title_ /><tag />';
             print('<table width="100%" border="0"><tr>');
             $u=1;
-            for($i=0;$i<count($res['parent']);$i++)
+            for($i=0;$i<count($res['parent'] ?? array());$i++)
             {
                 if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -1755,7 +1755,7 @@ class news extends content
             case "2"://records view
             default:                
                 if(!$this->params['main']){print('<span>'.$resu[descr][0].'</span>');}
-                for($i=0;$i<count($res['id']);$i++)
+                for($i=0;$i<count($res['id'] ?? array());$i++)
                 {
                     if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                     {
@@ -1931,7 +1931,7 @@ class news extends content
                     </div>
                     <!-- AddThis Button END --></td></tr>';
         }
-        keywords_related::data_menu($this->params['l'],$res['id'][0],$keyword);
+        keywords_related::data_menu_related($this->params['l'],$res['id'][0],$keyword);
         keywords_related::data_related($this->params['l'],$res['id'][0],$related);
         if(!empty($res['icon'][0])){$img='<img src="http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'upload/'.$res['icon'][0].'" width="120" align="'._ALIGN_.'" />';}
         block_::box_border('<table width="100%" border="0">
@@ -2046,7 +2046,7 @@ class books extends news
                     <a class="addthis_counter addthis_pill_style"></a>
                     </div><!-- AddThis Button END --></td></tr>';
         }
-        keywords_related::data_menu($this->params['l'],$res['id'][0],$keyword);
+        keywords_related::data_menu_related($this->params['l'],$res['id'][0],$keyword);
         keywords_related::data_related($this->params['l'],$res['id'][0],$related);
         if(!empty($res['_file'][0]))
         {
@@ -2109,7 +2109,7 @@ class files extends content
         $resu=mysql_db::get_records_by_key("select permission from content where id='".$this->params['id']."'");
         $no=mysql_db::get_rec_no(" content where parent='".$this->params['id']."' and enabled>1");
         $res=mysql_db::get_records_by_key("select id,title,language,descr,body,permission from content where parent='".$this->params['id']."' and enabled>1 order by id desc limit ".$this->params['rec'].",20");
-        for($i=0;$i<count($res['id']);$i++)
+        for($i=0;$i<count($res['id'] ?? array());$i++)
         {            
             //print('<div id="news"><img src="upload/'.$res['icon'][$i].'" width="120" border="0" title="'.$res['title'][$i].'" align="center" />'.$res['title'][$i].'<span id="more"><a  href="?l='.$res['language'][$i].'&page='.$this->params['page'].'&type='.$this->params['type'].'&id='.$res['id'][$i].'&brand='.$this->params['brand'].'&event=view">'._MORE.'...</a></span></div><br />');
             print('<table><tr><td style="font-size:11px;" dir="'._DIR.'"></td><td>&nbsp;</td><td><a  href="http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'upload/'.$res['body'][$i].'" target="_blank"><span style="margin:20px;color:#0072bc;font-size:14px;font-family:Times New Roman,Arial, Helvetica, Sans-Serif;font-weight: bold;">'.$res['title'][$i].'</span></a></td></tr></table>');
@@ -2174,7 +2174,7 @@ class files extends content
                     </div>
                     <!-- AddThis Button END --></td></tr>';
         }
-        keywords_related::data_menu($this->params['l'],$res['id'][0],$keyword);
+        keywords_related::data_menu_related($this->params['l'],$res['id'][0],$keyword);
         keywords_related::data_related($this->params['l'],$res['id'][0],$related);
         print($res['body'][0].'<br />'.$keyword.'<br />'.$share.'<br /><hr />'.$related);
         if($res['is_control'][0]==2)
@@ -2211,7 +2211,7 @@ class pro extends content
         $resu=mysql_db::get_records_by_key("select permission from content where id='".$this->params['id']."'");
         $no=mysql_db::get_rec_no(" content where parent='".$this->params['id']."' and enabled>1");
         $res=mysql_db::get_records_by_key("select id,title,language,descr,body,icon,permission from content where parent='".$this->params['id']."' and enabled>1 order by id desc limit ".$this->params['rec'].",20");
-        for($i=0;$i<count($res['id']);$i++)
+        for($i=0;$i<count($res['id'] ?? array());$i++)
         {            
             //print('<div id="news"><a  href="page_'.$res['language'][$i].'_'.$res['id'][$i].'_pro_'.$this->params['page'].'_'.$this->params['brand'].'_view_'.clean::clean_url($res['title'][$i]).'"><img src="upload/'.$res['icon'][$i].'" border="0" title="'.$res['title'][$i].'" align="center" width="725" /></a></div>');
             print('<div id="news"><a  href="http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'?l='.$res['language'][$i].'&id='.$res['id'][$i].'&type=pro&page='.$this->params['page'].'&event=view&title='.clean::clean_url($res['title'][$i]).'"><img src="http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'upload/'.$res['icon'][$i].'" border="0" title="'.$res['title'][$i].'" align="center" width="225" /></a></div>');
@@ -2278,7 +2278,7 @@ class pro extends content
         }
         
         //block_::box_border($res['body'][0]);
-        keywords_related::data_menu($this->params['l'],$res['id'][0],$keyword);
+        keywords_related::data_menu_related($this->params['l'],$res['id'][0],$keyword);
         keywords_related::data_related($this->params['l'],$res['id'][0],$related);
         print($res['body'][0].'<br />'.$keyword.'<br />'.$share.'<br /><hr />'.$related);
         if($res['is_control'][0]==2 && !$this->params['main'])
@@ -2334,7 +2334,7 @@ class main_many extends content
         //print('<br />');
         //if(!empty($this->params['brand'])){$sql=" and brand='".$this->params['brand']."'";}else{$sql="";}
         $res=mysql_db::get_records_by_key("select id,title,icon,language,`type`,body,permission,descr,parent from content where main>1 and enabled>1 and language='".$this->params['l']."' order by ordered,id");
-        for($i=0;$i<count($res['id']);$i++)
+        for($i=0;$i<count($res['id'] ?? array());$i++)
         {
             //if($res['type'][$i]=='body')
 //            {

@@ -34,7 +34,7 @@ class Allconstants
  */
 class inclusion
 {
-    function get_name_classes_folder($fold)
+    static function get_name_classes_folder($fold)
     {
         $folder=dir($fold);
         while($files=$folder->read())
@@ -49,7 +49,7 @@ class inclusion
             return $arr;
         }
     }
-    function include_classes_folder($fold)
+    static function include_classes_folder($fold)
     {
         $folder=dir($fold);
         while($files=$folder->read())
@@ -60,7 +60,7 @@ class inclusion
             }
         }
     }
-    function construct_classes_folder($fold)
+    static function construct_classes_folder($fold)
     {
         $folder=dir($fold);
         while($files=$folder->read())
@@ -77,7 +77,7 @@ class inclusion
         }
         return $obj;
     }
-    function get_include_contents($filename) 
+    static function get_include_contents($filename) 
     {
         if (is_file($filename)) {
             ob_start();
@@ -88,7 +88,7 @@ class inclusion
         }
         return false;
     }
-    function get_include_file($filename) 
+    static function get_include_file($filename) 
     {
         if(is_file($filename))
         {
@@ -96,7 +96,7 @@ class inclusion
         }
         return false;
     }
-    function construct_class_file($filename,$get,$post='')
+    static function construct_class_file($filename,$get,$post='')
     {
         include_once($filename);
         if(class_exists($get['class']))
@@ -111,7 +111,7 @@ class inclusion
             }
         }        
     }
-    function construct_class_file_config($folder,$filename,$get,$post='')
+    static function construct_class_file_config($folder,$filename,$get,$post='')
     {
         include_once($folder.'/'.$filename.'/config.php');
         $perm=perm::get_perm_user(perm::get_id_user());

@@ -47,7 +47,7 @@ print('<span>'.$resu['descr'][0].'</span>');?><div class="transbox" style="width
 				</div>
     		</div>
         </div><?php 
-        for($i=0;$i<count($res['id']);$i++)
+        for($i=0;$i<count($res['id'] ?? array());$i++)
         {
             if($res['permission'][$i]==1 || ($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i])))
                 {
@@ -84,7 +84,7 @@ print('<span>'.$resu['descr'][0].'</span>');?><div class="transbox" style="width
         _("document").ready(function(){
         	function animater<?=$resu['id'][0];?>(i)
             {
-            	if (i >= <?=count($res['id']);?>)
+            	if (i >= <?=count($res['id'] ?? array());?>)
             	{
             		i = 0;
             	}
@@ -109,7 +109,7 @@ print('<span>'.$resu['descr'][0].'</span>');?><div class="transbox" style="width
             	}, 5000);
             }
             animater<?=$resu['id'][0];?>(0);
-            <?for($j=0;$j<count($res['id']);$j++)
+            <?for($j=0;$j<count($res['id'] ?? array());$j++)
             {
                 ?>_("#icon<?=$resu['id'][0];?><?=$j;?>").click(function(){_(".icon<?=$resu['id'][0];?>").attr('src','http://<?=$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE));?>template/beanpod/ar/images/sheet_s.png');clearTimeout(timeout);animater<?=$resu['id'][0];?>(<?=$j;?>);});<?
             }?>

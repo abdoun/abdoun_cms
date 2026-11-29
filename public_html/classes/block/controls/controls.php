@@ -48,7 +48,7 @@ class controls
 
     }
 
-    function template_include()
+    static function template_include()
 
     {
 
@@ -56,7 +56,7 @@ class controls
 
     }
 
-    function get_url()
+    static function get_url()
 
     {
 
@@ -68,7 +68,7 @@ class controls
 
     }
 
-    function view($id)
+    static function view($id)
 
     {
 
@@ -206,17 +206,17 @@ class controls
 
        $resu=mysql_db::get_records_by_key("select name,title,notes,admin_note from comments where enabled=2 and id_content=".$id." order by ddate desc");
 
-        if(count($resu['name'])>0)
+        if(count($resu['name'] ?? array())>0)
 
         {
 
             $content.='<div class="spacing"></div>';
 
-            if(count($resu['name'])<4)
+            if(count($resu['name'] ?? array())<4)
 
             {
 
-                $no=count($resu['name']);
+                $no=count($resu['name'] ?? array());
 
             }
 
@@ -244,7 +244,7 @@ class controls
 
             }
 
-            if(count($resu['name'])>3)
+            if(count($resu['name'] ?? array())>3)
 
             {
 
@@ -262,7 +262,7 @@ class controls
 
     }
 
-    function form($id)
+    static function form($id)
 
     {
 
@@ -482,7 +482,7 @@ class controls
 
         print('<div class="spacing"></div>');
 
-        for($i=0;$i<count($res['id']);$i++)
+        for($i=0;$i<count($res['id'] ?? array());$i++)
 
         {
 
@@ -500,7 +500,7 @@ class controls
 
         $j=1;
 
-        for($i=0;$i<count($num['id']);$i+=10)
+        for($i=0;$i<count($num['id'] ?? array());$i+=10)
 
         {
 
@@ -510,11 +510,11 @@ class controls
 
         print('<table>');
 
-        print('<tr><td valign="top">'._ALL.': '.count($num['id']).'</td><td> &nbsp; </td><td>');
+        print('<tr><td valign="top">'._ALL.': '.count($num['id'] ?? array()).'</td><td> &nbsp; </td><td>');
 
         form::open_form('paging_form','http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'classes/block/controls/ajax.php?l='.$_GET['l'].'&page=controls&type=controls&event=browse&id='.$this->get['id'].'&page='.$this->get['page'].'&class='.$this->get['class'].'&','post',' id="paging_form" onsubmit="return false;"');
 
-        //form::add_input('rec','text','',$this->post['rec'],' size="2" onkeypress="this.value=trim_zero(this.value);this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';" onblur="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';if(this.value>0){results.innerHTML=\'\' + Math.round('.count($num['id']).'/this.value);}" onkeyup="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';"');
+        //form::add_input('rec','text','',$this->post['rec'],' size="2" onkeypress="this.value=trim_zero(this.value);this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';" onblur="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';if(this.value>0){results.innerHTML=\'\' + Math.round('.count($num['id'] ?? array()).'/this.value);}" onkeyup="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';"');
 
         form::add_select('rec',$page,$this->post['rec'],'',_PAGE,' onchange="post(\'paging_form\',\'comments\');return false;"');
 
@@ -532,11 +532,11 @@ class controls
 
         //print('<table>');
 
-//        print('<tr><td valign="top">'.count($num['id']).'</td><td>');
+//        print('<tr><td valign="top">'.count($num['id'] ?? array()).'</td><td>');
 
 //        form::open_form('paging_form','classes/block/controls/ajax.php?l='.$_GET['l'].'&page=controls&type=controls&event=browse&id='.$this->get['id'].'&page='.$this->get['page'].'&class='.$this->get['class'].'&','post',' id="paging_form" onsubmit="return false;"');
 
-//        form::add_input('rec','text','',$this->post['rec'],' size="2" onkeypress="this.value=trim_zero(this.value);this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';" onblur="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';if(this.value>0){results.innerHTML=\'\' + Math.round('.count($num['id']).'/this.value);}" onkeyup="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';"');
+//        form::add_input('rec','text','',$this->post['rec'],' size="2" onkeypress="this.value=trim_zero(this.value);this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';" onblur="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';if(this.value>0){results.innerHTML=\'\' + Math.round('.count($num['id'] ?? array()).'/this.value);}" onkeyup="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';"');
 
 //        form::add_input('pages','text','',$this->post['pages'],' size="2" onkeypress="this.value=trim_zero(this.value);this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';" onblur="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';post(\'paging_form\',\'comments\');return false;" onkeyup="this.value=trim(this.value.toLowerCase());this.value=parseInt(this.value);if(this.value==\'NaN\' || isNaN(parseInt(this.value)))this.value=\'\';"');
 

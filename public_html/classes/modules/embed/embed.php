@@ -24,7 +24,7 @@ class embed
 
     }
 
-    function get_text_hyper($string,$pattern='/<a.*>(.*)<\/a>/sU') 
+    static function get_text_hyper($string,$pattern='/<a.*>(.*)<\/a>/sU') 
 
     {
 
@@ -32,7 +32,7 @@ class embed
 
         preg_match_all ($pattern, $string, $Matches);
 
-        for ($i=0;$i<count($Matches[1]);$i++) 
+        for ($i=0;$i<count($Matches[1] ?? array());$i++) 
 
         {
 
@@ -44,7 +44,7 @@ class embed
 
     }
 
-    function formatUrlsInText($text)
+    static function formatUrlsInText($text)
 
     {
 
@@ -70,7 +70,7 @@ class embed
 
     }
 
-    function youtube($string,$autoplay=0,$width=640,$height=480)
+    static function youtube($string,$autoplay=0,$width=640,$height=480)
 
     {
 
@@ -86,7 +86,7 @@ class embed
 
     }
 
-    function youtube_($string,$autoplay=0,$width=640,$height=480)
+    static function youtube_($string,$autoplay=0,$width=640,$height=480)
 
     {
 
@@ -98,7 +98,7 @@ class embed
 
     }
 
-    function _youtube_($string,$autoplay=0,$width=640,$height=480)
+    static function _youtube_($string,$autoplay=0,$width=640,$height=480)
 
     {
 
@@ -128,7 +128,7 @@ class embed
 
     }
 
-    function album($string)//[flagallery gid=74 name=Gallery]
+    static function album($string)//[flagallery gid=74 name=Gallery]
 
     {
 
@@ -142,7 +142,7 @@ class embed
 
             $pics=mysql_db::get_records_by_key("select pid,filename from wp_flag_pictures where galleryid='".$match[1][$key]."'");
 
-             if(count($pics['filename'])>0)
+             if(count($pics['filename'] ?? array())>0)
 
              {
 
@@ -182,7 +182,7 @@ class embed
 
         preg_match_all('/\[flagallery gid=(.*) name=Gallery\]/sU', $string, $match,PREG_PATTERN_ORDER);
 
-        if(count($match[0])>0)
+        if(count($match[0] ?? array())>0)
 
         {
 
@@ -334,7 +334,7 @@ class embed
 
     }
 
-    function view_album($string)
+    static function view_album($string)
 
     {
 
@@ -446,7 +446,7 @@ class embed
         return $string;
 
     }
-    function clean_scratch($string)
+    static function clean_scratch($string)
 
     {
 
@@ -458,7 +458,7 @@ class embed
 
     }
 
-    function embed_($text='')
+    static function embed_($text='')
 
     {
 
@@ -488,7 +488,7 @@ class embed
 
     }
 
-    function embed_news($text='')
+    static function embed_news($text='')
 
     {
 
@@ -529,7 +529,7 @@ class embed
 
     }
 
-    function embed_rep($text='')
+    static function embed_rep($text='')
 
     {
 

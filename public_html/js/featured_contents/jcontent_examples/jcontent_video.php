@@ -86,7 +86,7 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
 
 	<div class="slides"><?
 
-    for($i=0;$i<count($res['id']);$i++)
+    for($i=0;$i<count($res['id'] ?? array());$i++)
 
     {
 

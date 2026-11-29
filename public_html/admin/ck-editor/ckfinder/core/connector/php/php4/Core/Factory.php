@@ -31,7 +31,8 @@ class CKFinder_Connector_Core_Factory
      * Initiate factory
      * @static
      */
-    function initFactory()
+    static function initFactory()
+
     {
         $GLOBALS['CKFinder_Connector_Factory']=array();
     }
@@ -49,7 +50,8 @@ class CKFinder_Connector_Core_Factory
      * @access public
      * @return object
      */
-    function &getInstance($className)
+    static function &getInstance($className)
+
     {
         $namespace = "CKFinder_Connector_";
 
@@ -59,7 +61,7 @@ class CKFinder_Connector_Core_Factory
 
         if (!isset($GLOBALS['CKFinder_Connector_Factory'][$className])) {
             require_once CKFINDER_CONNECTOR_LIB_DIR . "/" . str_replace("_","/",$baseName).".php";
-            $GLOBALS['CKFinder_Connector_Factory'][$className] =& new $className;
+            $GLOBALS['CKFinder_Connector_Factory'][$className] = new $className;
         }
 
         return $GLOBALS['CKFinder_Connector_Factory'][$className];

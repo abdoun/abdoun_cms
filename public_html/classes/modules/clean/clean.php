@@ -23,7 +23,7 @@ class clean
     	}
         return $this->input;
     }
-    public function clear_array($array)
+    public static function clear_array($array)
     {
         if(is_array($array) && count($array)>0)
     	{
@@ -49,7 +49,7 @@ class clean
     	}
         return $array;
     }
-    public function clear_http()
+    public static function clear_http()
     {
         if(is_array($_GET) && count($_GET)>0)
     	{
@@ -87,7 +87,7 @@ class clean
             }
         }
     }
-    public function clean_http_sub_arrays()
+    public static function clean_http_sub_arrays()
     {
         $_GET=self::clear_array($_GET);
     	$_POST=self::clear_array($_POST);
@@ -95,7 +95,7 @@ class clean
         $_COOKIE=self::clear_array($_COOKIE);
         $_REQUEST=self::clear_array($_REQUEST);
     }
-	public function burn($input)
+	public static function burn($input)
     {
 		$input=stripslashes(trim($input));//remove spaces and \
 		$input=strip_tags($input);//remove html and php markup
@@ -111,11 +111,11 @@ class clean
 		//$input=trim($input);
 	   return $input;	
 	}
-	public function reclean($output)
+	public static function reclean($output)
     {
 		return StripSlashes($output);	
 	}
-    public function clean_url($output)
+    public static function clean_url($output)
     {
         $output=str_replace('-','_',$output);
         $output=str_replace(' ','_',$output);

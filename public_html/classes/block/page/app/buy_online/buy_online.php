@@ -436,7 +436,7 @@ class buy_online
 
         ob_end_clean();
 
-        echo str_replace('<content_tag />',box::box_border($content),$html);
+        echo str_replace('<content_tag />',block_::box_border($content),$html);
 
     }
 

@@ -76,7 +76,7 @@ class inclusion
 
 {
 
-    function get_conf_classes_folder($fold)
+    static function get_conf_classes_folder($fold)
 
     {
 
@@ -118,7 +118,7 @@ class inclusion
 
     }
 
-    function get_name_classes_folder($fold)
+    static function get_name_classes_folder($fold)
 
     {
 
@@ -148,7 +148,7 @@ class inclusion
 
     }
 
-    function include_classes_folder($fold)
+    static function include_classes_folder($fold)
 
     {
 
@@ -170,7 +170,7 @@ class inclusion
 
     }
 
-    function construct_classes_folder($fold)
+    static function construct_classes_folder($fold)
 
     {
 
@@ -204,7 +204,7 @@ class inclusion
 
     }
 
-    function get_include_contents($filename) 
+    static function get_include_contents($filename) 
 
     {
 
@@ -226,7 +226,7 @@ class inclusion
 
     }
 
-    function get_include_file($filename) 
+    static function get_include_file($filename) 
 
     {
 
@@ -242,7 +242,7 @@ class inclusion
 
     }
 
-    function construct_class_file($filename,$get,$post='')
+    static function construct_class_file($filename,$get,$post='')
 
     {
 
@@ -272,7 +272,7 @@ class inclusion
 
     }
 
-    function construct_class_file_to_string($filename,$get,$post='')
+    static function construct_class_file_to_string($filename,$get,$post='')
 
     {
 

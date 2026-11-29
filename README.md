@@ -1,6 +1,6 @@
 # Abdoun CMS
 
-A small, database-driven CMS built in procedural-era PHP 5.6 and containerized with Docker. Content, languages, menus, forms, members and votes live in MySQL; presentation is assembled from folder-based PHP *modules* and *blocks* plus HTML templates with tag placeholders.
+A small, database-driven CMS originally built in procedural-era PHP 5.6 and now running on PHP 8.4.28 (containerized with Docker). Content, languages, menus, forms, members and votes live in MySQL; presentation is assembled from folder-based PHP *modules* and *blocks* plus HTML templates with tag placeholders.
 
 The public site is bilingual (English / Arabic) and uses the `springbre` Artisteer-derived template, now extended with a responsive layer.
 
@@ -8,9 +8,9 @@ The public site is bilingual (English / Arabic) and uses the `springbre` Artiste
 
 | Component | Version / detail |
 | --- | --- |
-| Web | PHP 5.6 + Apache 2 (`php:5.6-apache`) |
+| Web | PHP 8.4.28 + Apache 2 (`php:8.4.28-apache`) |
 | Database | MySQL 5.7 (`mysql:5.7`), database `framework` |
-| Extensions | `mcrypt`, short open tags (`<?`), `mysql_*` API |
+| Extensions | `mysqli`, `gd`; short open tags (`<?`) enabled; legacy `mysql_*`/`mcrypt` calls served by `init_conf/php84_compat.php` |
 | Front end | XHTML templates, jQuery, CSS (`style.css` + `style.responsive.css`) |
 | Admin | `/admin`, HTML frames loaded through AJAX |
 
@@ -191,7 +191,7 @@ Key conventions:
 - **Template method style** — block and app classes expose `template_include()`, `get_url()`, `browse()` and `act()`; they read a `template/tpl.html` and replace `<tag />`, `<title_ />` etc.
 - **Static utilities** — most helpers (`clean`, `uri`, `validate`, `crypt`, `js`, `email`, `form`, `mysql_db` in the public flow) are called statically.
 - **Thin inheritance** — inheritance is rare; the notable case is `keywords_related extends keywords_menu`.
-- **No ORM / no autoloader** — `mysql_db` is a hand-written wrapper over the legacy `mysql_*` API and exposes `get_records*`, `add_edit_rec`, `delete_rec`, `exec_query`.
+- **No ORM / no autoloader** — `mysql_db` is a hand-written wrapper over the legacy `mysql_*` API (now backed by the mysqli compatibility layer) and exposes `get_records*`, `add_edit_rec`, `delete_rec`, `exec_query`.
 
 ## Modules
 
@@ -280,7 +280,8 @@ confidential data through the site's forms - use fictional test data only**.
   `public_html/.htaccess` rewrites `index.php` to `backup.php`; the live site is
   therefore served by `backup.php`. Keep shared changes in sync in both files.
 - PHP short open tags are enabled and required by the source files.
-- The application uses the deprecated `mysql_*` extension (PHP 5.6) and unescaped SQL in places; treat it as legacy code.
+- `init_conf/php84_compat.php` is loaded for every request via `auto_prepend_file`. It maps the removed `mysql_*` API to `mysqli`, `mcrypt` to OpenSSL, and replaces PHP 5-only functions (`ereg`, `each`, magic quotes). Bareword array constants such as `$modules[mysql_db]` are also declared there. It is a compatibility bridge, not a modernisation: SQL is still largely unescaped, so treat the code as legacy.
+- Methods that PHP 5 allowed to be called statically are now declared `static`; `count()` calls on possibly-null query results are guarded with `?? array()`.
 - Files named `* - Copy.php`, `*_old.php` and `backup*.php` are historical copies kept in the tree.
 - `docker-compose.yml` mounts the working directory into `/var/www/html`, so template edits are live without rebuilding.
 - The admin **Sitemap** app writes `public_html/sitemap.xml`. URLs are built from the request host (including the port, e.g. `http://localhost:8085/`), without a forced `www.` prefix. `docker-compose.yml` makes the file writable for Apache at container startup so generation works from a fresh checkout.
