@@ -57,7 +57,7 @@ $html=str_replace('<cache_tage />',Allconstants::_CACHE,$html);
 //define('_DESCRIPTION',$get_lang['description'][0]);
 $html=str_replace('images','http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(basename(__FILE__))).'template/springbre/'.$get_lang['shortcut'][0].'/images',$html);
 $html=str_replace('style.','http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(basename(__FILE__))).'template/springbre/'.$get_lang['shortcut'][0].'/style.',$html);
-$html=str_replace(array('style.css"','style.responsive.css"'),array('style.css?v=5"','style.responsive.css?v=5"'),$html);
+$html=str_replace(array('style.css"','style.responsive.css"'),array('style.css?v=6"','style.responsive.css?v=6"'),$html);
 $html=str_replace('<right_tag />',side_menu::view($_GET[l]),$html);
 $html=uri::get_text_uri($html);
 $html=str_replace('<body_tag />',page::view($_GET[l]),$html);

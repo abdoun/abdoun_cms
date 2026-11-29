@@ -468,3 +468,12 @@ table.art-article,
 .art-marquee-bar .ticker-swipe {
     height: 26px;
 }
+
+/* Center the Demo Old CMS header title */
+div.art-logo {
+    left: 0;
+    right: 0;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
+}
