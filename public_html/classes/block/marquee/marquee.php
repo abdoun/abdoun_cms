@@ -42,14 +42,14 @@ class marquee
             if(empty($res['type'][$i])){$res['type'][$i]=$res['parent_type'][$i];$event='view';}else{$event='0';}
             if($res['permission'][$i]==1)
             {
-                $content.='<li class="news-item"><a  title="'.$res['title'][$i].' '.$res['descr'][$i].'"'.$selected.' href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event='.$event.'&title='.clean::clean_url($res['title'][$i]).'">';
+                $content.='<li class="news-item"><a '.$selected.' href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event='.$event.'&title='.clean::clean_url($res['title'][$i]).'">';
                 $content.=$res['title'][$i];
                 $content.='</a></li>';
 //                $content.=' <img src="http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'upload/icon.png" align="center" height="20" /> ';
             }
             elseif($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i]))
             {
-                $content.='<li class="news-item"><a  title="'.$res['title'][$i].' '.$res['descr'][$i].'"'.$selected.' href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event='.$event.'&title='.clean::clean_url($res['title'][$i]).'">';
+                $content.='<li class="news-item"><a '.$selected.' href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event='.$event.'&title='.clean::clean_url($res['title'][$i]).'">';
                 $content.=$res['title'][$i];
                 $content.='</a></li>';
                 //$content.=' <img src="http://'.$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE)).'upload/icon.png" align="center" height="20" /> ';

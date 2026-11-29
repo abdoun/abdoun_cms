@@ -19,7 +19,7 @@ class header_menu
        for($i=0;$i<count($lang['id'] ?? array());$i++)
        {
         if($lang['id'][$i]==$l){$class=' class="active"';}else{$class='';}
-        $content.='<li><a title="'.$lang['description'][$i].'" '.$class.' href="?l='.$lang['id'][$i].'&title='.clean::clean_url($lang['name'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$lang['name'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
+        $content.='<li><a '.$class.' href="?l='.$lang['id'][$i].'&title='.clean::clean_url($lang['name'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$lang['name'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
        }
        $res=mysql_db::get_records_by_key("select id,title,`type`,permission,descr from content where enabled>1 and language='$l' and `type`<>'' and header_menu='2' order by ordered");
        for($i=0;$i<count($res['id'] ?? array());$i++)
@@ -28,12 +28,12 @@ class header_menu
            if($res['permission'][$i]==1)
             {
                 //$content.='<div><a href="page_'.$l.'_'.$res['id'][$i].'_'.$res['type'][$i].'_content_'.$brand.'_0_'.clean::clean_url($res['title'][$i]).'">'.$res['title'][$i].'</a></div>';
-                $content.='<li><a title="'.$res['descr'][$i].'" '.$class.' href="?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$res['title'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
+                $content.='<li><a '.$class.' href="?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$res['title'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
             }
             elseif($res['permission'][$i]==2 && $_SESSION['username']!='' && membership::content_member($res['id'][$i]))
             {
                 //$content.='<div><a href="page_'.$l.'_'.$res['id'][$i].'_'.$res['type'][$i].'_content_'.$brand.'_0_'.clean::clean_url($res['title'][$i]).'">'.$res['title'][$i].'</a></div>';
-                $content.='<li><a title="'.$res['descr'][$i].'" '.$class.' href="?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$res['title'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
+                $content.='<li><a '.$class.' href="?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'"><span class="l"></span><span class="r"></span><span class="t">'.$res['title'][$i].'</span></a></li><li class="art-hmenu-separator"> </li>';
             }
             else
             {

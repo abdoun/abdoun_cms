@@ -71,7 +71,7 @@ class main_menu
             {
                 //$content.='<div><a href="page_'.$l.'_'.$res['id'][$i].'_'.$res['type'][$i].'_content_'.$brand.'_0_'.clean::clean_url($res['title'][$i]).'">'.$res['title'][$i].'</a></div>';
                 $content.='<li>';
-                $content.='<a title="'.$res['descr'][$i].'"'.$selected.' id="li_'.$res[id][$i].'" href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'">';
+                $content.='<a'.$selected.' id="li_'.$res[id][$i].'" href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'">';
                 if($parent==''){$content.='<span class="l"></span><span class="r"></span><span class="t">';}                
                 $content.=$res['title'][$i];
                 if($parent==''){$content.='</span>';}                
@@ -90,7 +90,7 @@ class main_menu
             {
                 //$content.='<div><a href="page_'.$l.'_'.$res['id'][$i].'_'.$res['type'][$i].'_content_'.$brand.'_0_'.clean::clean_url($res['title'][$i]).'">'.$res['title'][$i].'</a></div>';
                 $content.='<li>';
-                $content.='<a title="'.$res['descr'][$i].'"'.$selected.' id="li_'.$res[id][$i].'" href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'">';
+                $content.='<a'.$selected.' id="li_'.$res[id][$i].'" href="'.$href.'?l='.$l.'&id='.$res['id'][$i].'&type='.$res['type'][$i].'&page=content&event=0&title='.clean::clean_url($res['title'][$i]).'">';
                 if($parent==''){$content.='<span class="l"></span><span class="r"></span><span class="t">';}                
                 $content.=$res['title'][$i];
                 if($parent==''){$content.='</span>';}                
