@@ -49,7 +49,7 @@ class mysql_db
     	}
     	else
     	{
-    	 return false;
+    	 return array();
     	}
     }
     public static function get_records_by_key($query, $params = null)

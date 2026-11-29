@@ -27,7 +27,7 @@ class comments
             $this->browse();
         }
     }
-    protected function get_content($id_content='',& $html='')
+    protected function get_content($id_content='',& $html=array())
     {
         if($id_content!='')
         {

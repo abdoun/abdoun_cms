@@ -50,7 +50,7 @@ class vote
         {
             $ddate=0;
         }
-        $arr=getdate($ddate);
+        $arr=getdate((int)$ddate);
         return $arr['year'].'/'.$arr['mon'].'/'.$arr['mday'].' '.$arr['hours'].'-'.$arr['minutes'].'-'.$arr['seconds'];
     }
     protected function get_language()
