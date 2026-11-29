@@ -132,7 +132,7 @@ class content
     }
     protected function set_meta_desc()
     {
-        $res=mysql_db::get_records_by_key("select title,keywords,descr from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select title,keywords,descr from content where id=? and enabled>1", array($this->params['id']));
         define('_KEYWORDS',$res['keywords'][0]);
         define('_DESCRIPTION',$res['descr'][0]);
         define('_TITLE_PAGE',$res['title'][0]);
@@ -153,7 +153,7 @@ class content
         {
             $sql=" where parent='' and enabled>1";
         }
-        $resu=mysql_db::get_records_by_key("select permission,descr from content where id='".$this->params[id]."'");
+        $resu=mysql_db::get_records_by_key("select permission,descr from content where id=?", array($this->params['id']));
         $re=mysql_db::exec_query("select id,language,icon,title,type,permission,descr from ".$this->params['page']." $sql order by ordered")or print(mysql_error()." <br />"."select * from ".$this->params['page']." $sql order by ordered<br />"); //mysql_query("select * from ".$this->params['page']." ")or print(mysql_error());
         $i=1;
         $box=$this->template_include('boxes.html');
@@ -202,7 +202,7 @@ class link extends ext
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select body,permission from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select body,permission from content where id=? and enabled>1", array($this->params['id']));
         
         $content = ob_get_contents();
         ob_end_clean();
@@ -244,7 +244,7 @@ class ext extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select body,permission,descr from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select body,permission,descr from content where id=? and enabled>1", array($this->params['id']));
         if($res['body'][0]!='')
         {
             //inclusion::get_include_file('classes/block/page/app/'.$res['body'][0].'/'.$res['body'][0].'.php');
@@ -289,7 +289,7 @@ class body extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select body,is_control,permission,title,`type`,descr,id from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select body,is_control,permission,title,`type`,descr,id from content where id=? and enabled>1", array($this->params['id']));
         if($this->params['main']!==true)
         {
             $share='<br /><!-- AddThis Button BEGIN -->
@@ -346,7 +346,7 @@ class image extends content
         $html=$this->template_include();
         $html=$this->navigator($html);
         ob_start();
-        $re=mysql_db::get_records_by_key("select title,body,permission,is_control,descr,id,`type` from ".$this->params['page']." where id='".$this->params[id]."' and enabled>1")or print(mysql_error()." <br />"."select * from ".$this->params['page']." $sql order by ordered<br />"); //mysql_query("select * from ".$this->params['page']." ")or print(mysql_error());
+        $re=mysql_db::get_records_by_key("select title,body,permission,is_control,descr,id,`type` from ".$this->params['page']." where id=? and enabled>1", array($this->params['id']))or print(mysql_error()." <br />"."select * from ".$this->params['page']." $sql order by ordered<br />"); //mysql_query("select * from ".$this->params['page']." ")or print(mysql_error());
         if($this->params['main']===true)
         {
             $share='<tr><td colspan="3"><!-- AddThis Button BEGIN -->
@@ -442,7 +442,7 @@ class sound extends content
         {
             $sql=" where parent='".$this->params[id]."' and enabled>1";
         }
-        $resu=mysql_db::get_records_by_key("select permission,descr from content where id='".$this->params['id']."'");
+        $resu=mysql_db::get_records_by_key("select permission,descr from content where id=?", array($this->params['id']));
         $re=mysql_db::exec_query("select title,icon,body,permission,id,descr from ".$this->params['page']." $sql order by id desc")or print(mysql_error()." <br />"."select * from ".$this->params['page']." $sql order by ordered<br />"); //mysql_query("select * from ".$this->params['page']." ")or print(mysql_error());
         print('<span>'.$resu['descr'][0].'</span>');
         print('<br /><table>');
@@ -509,7 +509,7 @@ class vedio extends content
         }
         if($this->params['main']===true){$limit=6;}else{$limit=20;}
         if(!empty($this->params['q_sec'])){$sql.=" and (title like '%".$this->params['q_sec']."%' or descr like '%".$this->params['q_sec']."%' or _author like '%".$this->params['q_sec']."%' or body like '%".$this->params['q_sec']."%' or keywords like '%".$this->params['q_sec']."%')";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,main,enabled from content where id='".$this->params['id']."'");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,main,enabled from content where id=?", array($this->params['id']));
         $no=mysql_db::get_rec_no(" ".$this->params['page']." $sql");
         $res=mysql_db::get_records_by_key("select id,title,language,body,icon,permission,descr from ".$this->params['page']." $sql order by id desc limit ".$this->params['rec'].",$limit")or print(mysql_error()." <br />"."select * from ".$this->params['page']." $sql order by id limit ".$this->params['rec'].",$limit"); //mysql_query("select * from ".$this->params['page']." ")or print(mysql_error());
         if($this->params['main']===true)
@@ -581,7 +581,7 @@ class vedio extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select body,icon,permission,is_control,descr,title,`type`,id from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select body,icon,permission,is_control,descr,title,`type`,id from content where id=? and enabled>1", array($this->params['id']));
         if($this->params['main']===true)
         {
             $share='<tr><td colspan="3"><!-- AddThis Button BEGIN -->
@@ -706,7 +706,7 @@ class selections extends books
         //print('<br />');
         if($this->params['main']===true){$limit=4;}else{$limit=8;}
         //if(!empty($this->params['q_sec'])){$sql=" and (a.title like '%".$this->params['q_sec']."%' or a.descr like '%".$this->params['q_sec']."%' or a.body like '%".$this->params['q_sec']."%' or a.keywords like '%".$this->params['q_sec']."%' or c.name like '%".$this->params['q_sec']."%' or b.name like '%".$this->params['q_sec']."%')";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,body from content where id='".$this->params['id']."' and enabled>1");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,body from content where id=? and enabled>1", array($this->params['id']));
         $ids=explode(',',$resu['body'][0]);
         $no=count($ids);
         foreach($ids as $key=>$value)
@@ -784,7 +784,7 @@ class once_article extends selections
         //print('<br />');
         if($this->params['main']===true){$limit=1;}else{$limit=1;}
         //if(!empty($this->params['q_sec'])){$sql=" and (a.title like '%".$this->params['q_sec']."%' or a.descr like '%".$this->params['q_sec']."%' or a.body like '%".$this->params['q_sec']."%' or a.keywords like '%".$this->params['q_sec']."%' or c.name like '%".$this->params['q_sec']."%' or b.name like '%".$this->params['q_sec']."%')";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,body from content where id='".$this->params['id']."' and enabled>1");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,body from content where id=? and enabled>1", array($this->params['id']));
         $ids=explode(',',$resu['body'][0]);
         $no=count($ids);
         foreach($ids as $key=>$value)
@@ -862,7 +862,7 @@ class sections extends books
         //print('<br />');
         if($this->params['main']===true){$limit=3;}else{$limit=6;}
         //if(!empty($this->params['q_sec'])){$sql=" and (a.title like '%".$this->params['q_sec']."%' or a.descr like '%".$this->params['q_sec']."%' or a.body like '%".$this->params['q_sec']."%' or a.keywords like '%".$this->params['q_sec']."%' or c.name like '%".$this->params['q_sec']."%' or b.name like '%".$this->params['q_sec']."%')";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,body from content where id='".$this->params['id']."' and enabled>1");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,body from content where id=? and enabled>1", array($this->params['id']));
         $last_chr=substr($resu['body'][0],-1);
         if($last_chr==''){$resu['body'][0]=substr($resu['body'][0],-1);}
         $res=mysql_db::get_records_by_key("select a.id,a.title,a.icon,a.language,a.descr,a.permission,a._date,a._author,a._file,a.`type` from content as a where a.id in (".$resu['body'][0].") and a.enabled>1 and a.`type`<>''");
@@ -1810,8 +1810,8 @@ class news extends content
         if(!empty($this->params['town'])){$sql.=" and a._file='".$this->params['town']."'";}
         if(!empty($this->params['news_type'])){$sql.=" and a._author='".$this->params['news_type']."'";}
         if(!empty($this->params['_date_from']) && !empty($this->params['_date_to'])){$sql.=" and a._date between '".$this->params['_date_from']."' and '".$this->params['_date_to']."'";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,type from content where id='".$this->params['id']."'");
-        $no=mysql_db::get_rec_no(" content a where a.parent='".$this->params['id']."' and a.enabled>1 $sql");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,type from content where id=?", array($this->params['id']));
+        $no=mysql_db::get_rec_no(" content a where a.parent=? and a.enabled>1 $sql", array($this->params['id']));
         $res=mysql_db::get_records_by_key("select a.id,a.title,a.icon,a.language,a.descr,a.permission,a._date,b.name as _author,c.name as _file
                                                   from content a
                                                   left outer join towns c on c.id=a._file
@@ -1849,8 +1849,8 @@ class news extends content
         if(!empty($this->params['town'])){$sql.=" and a._file='".$this->params['town']."'";}
         if(!empty($this->params['news_type'])){$sql.=" and a._author='".$this->params['news_type']."'";}
         if(!empty($this->params['_date_from']) && !empty($this->params['_date_to'])){$sql.=" and a._date between '".$this->params['_date_from']."' and '".$this->params['_date_to']."'";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,type from content where id='".$this->params['id']."'");
-        $no=mysql_db::get_rec_no(" content a where a.parent='".$this->params['id']."' and a.enabled>1 $sql");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,type from content where id=?", array($this->params['id']));
+        $no=mysql_db::get_rec_no(" content a where a.parent=? and a.enabled>1 $sql", array($this->params['id']));
         $res=mysql_db::get_records_by_key("select a.id,a.title,a.icon,a.language,a.descr,a.permission,a._date,b.name as _author,c.name as _file
                                                   from content a
                                                   left outer join towns c on c.id=a._file
@@ -1978,9 +1978,9 @@ class books extends news
         if($this->params['main']===true){$limit=6;}else{$limit=20;}
         if(!empty($this->params['q_sec'])){$sql=" and (title like '%".$this->params['q_sec']."%' or descr like '%".$this->params['q_sec']."%' or _author like '%".$this->params['q_sec']."%' or body like '%".$this->params['q_sec']."%' or keywords like '%".$this->params['q_sec']."%')";}
         if(!empty($this->params['_date_from']) && !empty($this->params['_date_to'])){$sql.=" and _date between '".$this->params['_date_from']."' and '".$this->params['_date_to']."'";}
-        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,type from content where id='".$this->params['id']."'");
-        $no=mysql_db::get_rec_no(" content where parent='".$this->params['id']."' and enabled>1");
-        $res=mysql_db::get_records_by_key("select id,title,icon,language,descr,permission,_date,_author from content where parent='".$this->params['id']."' and enabled>1 $sql order by _date desc limit ".$this->params['rec'].",$limit");
+        $resu=mysql_db::get_records_by_key("select id,permission,descr,enabled,main,type from content where id=?", array($this->params['id']));
+        $no=mysql_db::get_rec_no(" content where parent=? and enabled>1", array($this->params['id']));
+        $res=mysql_db::get_records_by_key("select id,title,icon,language,descr,permission,_date,_author from content where parent=? and enabled>1 $sql order by _date desc limit ".$this->params['rec'].",$limit", array($this->params['id']));
         ///switch data appearacne
         //$resu['type']=$res['type'];
         
@@ -2022,7 +2022,7 @@ class books extends news
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select body,permission,is_control,keywords,_file,title,_author,_date,`type`,id from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select body,permission,is_control,keywords,_file,title,_author,_date,`type`,id from content where id=? and enabled>1", array($this->params['id']));
         if($this->params['main']===true)
         {
             $share='<tr><td colspan="3"><!-- AddThis Button BEGIN -->
@@ -2106,9 +2106,9 @@ class files extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $resu=mysql_db::get_records_by_key("select permission from content where id='".$this->params['id']."'");
-        $no=mysql_db::get_rec_no(" content where parent='".$this->params['id']."' and enabled>1");
-        $res=mysql_db::get_records_by_key("select id,title,language,descr,body,permission from content where parent='".$this->params['id']."' and enabled>1 order by id desc limit ".$this->params['rec'].",20");
+        $resu=mysql_db::get_records_by_key("select permission from content where id=?", array($this->params['id']));
+        $no=mysql_db::get_rec_no(" content where parent=? and enabled>1", array($this->params['id']));
+        $res=mysql_db::get_records_by_key("select id,title,language,descr,body,permission from content where parent=? and enabled>1 order by id desc limit ".$this->params['rec'].",20", array($this->params['id']));
         for($i=0;$i<count($res['id'] ?? array());$i++)
         {            
             //print('<div id="news"><img src="upload/'.$res['icon'][$i].'" width="120" border="0" title="'.$res['title'][$i].'" align="center" />'.$res['title'][$i].'<span id="more"><a  href="?l='.$res['language'][$i].'&page='.$this->params['page'].'&type='.$this->params['type'].'&id='.$res['id'][$i].'&brand='.$this->params['brand'].'&event=view">'._MORE.'...</a></span></div><br />');
@@ -2148,7 +2148,7 @@ class files extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select body,permission,id,`type`,descr from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select body,permission,id,`type`,descr from content where id=? and enabled>1", array($this->params['id']));
         //block_::box_border($res['body'][0]);
         if($this->params['main']===true)
         {
@@ -2208,9 +2208,9 @@ class pro extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $resu=mysql_db::get_records_by_key("select permission from content where id='".$this->params['id']."'");
-        $no=mysql_db::get_rec_no(" content where parent='".$this->params['id']."' and enabled>1");
-        $res=mysql_db::get_records_by_key("select id,title,language,descr,body,icon,permission from content where parent='".$this->params['id']."' and enabled>1 order by id desc limit ".$this->params['rec'].",20");
+        $resu=mysql_db::get_records_by_key("select permission from content where id=?", array($this->params['id']));
+        $no=mysql_db::get_rec_no(" content where parent=? and enabled>1", array($this->params['id']));
+        $res=mysql_db::get_records_by_key("select id,title,language,descr,body,icon,permission from content where parent=? and enabled>1 order by id desc limit ".$this->params['rec'].",20", array($this->params['id']));
         for($i=0;$i<count($res['id'] ?? array());$i++)
         {            
             //print('<div id="news"><a  href="page_'.$res['language'][$i].'_'.$res['id'][$i].'_pro_'.$this->params['page'].'_'.$this->params['brand'].'_view_'.clean::clean_url($res['title'][$i]).'"><img src="upload/'.$res['icon'][$i].'" border="0" title="'.$res['title'][$i].'" align="center" width="725" /></a></div>');
@@ -2251,7 +2251,7 @@ class pro extends content
         $html=$this->navigator($html);
         ob_start();
         //print('<br />');
-        $res=mysql_db::get_records_by_key("select * from content where id='".$this->params['id']."' and enabled>1");
+        $res=mysql_db::get_records_by_key("select * from content where id=? and enabled>1", array($this->params['id']));
         if($this->params['main']===true)
         {
             $share='<tr><td colspan="3"><!-- AddThis Button BEGIN -->

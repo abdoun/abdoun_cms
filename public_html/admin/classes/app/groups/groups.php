@@ -70,7 +70,7 @@ class groups
         {
             $this->case='تعديل';
             print('<h3>تعديل</h3>');
-            $record=mysql_db::get_records_by_key("select * from ".$this->get[page]." where id=".$this->get[id]."");
+            $record=mysql_db::get_records_by_key("select * from ".$this->get[page]." where id=?", array($this->get['id']));
         }
         else
         {
@@ -114,7 +114,7 @@ class groups
     {
         if(!empty($this->get[id]))
         {
-            if(!@mysql_query("delete from ".$this->get['page']." where id='".$this->get[id]."'"))
+            if(!@abdoun_mysql_execute("delete from ".$this->get['page']." where id=?", array($this->get['id'])))
             {
                 box::showSuccesMessage('main.php','&page='.$this->get[page].'&class='.$this->get["class"],'عذراً لم يتم الحذف');
                 //print(mysql_error());

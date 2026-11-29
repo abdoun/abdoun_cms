@@ -66,7 +66,7 @@ class groups_forms
     protected function form()
     {
         print('<div style="text-align:right;font-family: tahoma;font-size: 10px;">');
-        //$record=mysql_db::get_records_by_key("select * from ".$this->get[page]." where members=".$this->get[id]."");
+        //$record=mysql_db::get_records_by_key("select * from ".$this->get[page]." where members=?", array($this->get['id']));
         $records=mysql_db::exec_query("select groups.name as `group`,groups.id as group_id,groups_forms.forms as forms
                                                 FROM `groups` 
                                                 left outer join groups_forms ON groups.id=groups_forms.groups and groups_forms.forms='".$this->get[id]."'
@@ -92,11 +92,11 @@ class groups_forms
     {
         //print($this->get[page]);
         //print_r($this->post);
-        mysql_db::exec_query("delete from ".$this->get['page']." where forms=".$this->get['id']);
+        mysql_db::exec_query("delete from ".$this->get['page']." where forms=?", array($this->get['id']));
         foreach($this->post[group] as $key=>$value)
         {
             //print($key.":".$value."<br />");
-            mysql_db::exec_query("insert into ".$this->get['page']." set forms='".$this->get['id']."',groups='".$key."'");
+            mysql_db::exec_query("insert into ".$this->get['page']." set forms=?,groups='".$key."'", array($this->get['id']));
         }
         box::showSuccesMessage('main.php','&page=forms&class=forms','شكراً');
             //if(!mysql_db::add_edit_rec($this->get['page'],$this->post,$this->post['id']))
@@ -113,7 +113,7 @@ class groups_forms
     {
         if(!empty($this->get[id]))
         {
-            if(!@mysql_query("delete from ".$this->get['page']." where id='".$this->get[id]."'"))
+            if(!@abdoun_mysql_execute("delete from ".$this->get['page']." where id=?", array($this->get['id'])))
             {
                 box::showSuccesMessage('main.php','&page='.$this->get[page].'&class='.$this->get["class"],'عذراً لم يتم الحذف');
                 //print(mysql_error());

@@ -112,7 +112,7 @@ class results
         header("Content-type: application/vnd.ms-excel");
         header("Content-Disposition: attachment;Filename=results.xls");
         header("Content-type: application/download");
-        $re=mysql_db::get_records_by_key("select id from sessions where forms='".$this->get['form']."'");
+        $re=mysql_db::get_records_by_key("select id from sessions where forms=?", array($this->get['form']));
         //$q=mysql_db::get_records_to_key("select id,question from questions where form='".$this->get['form']."' order by ordered");
         $q=mysql_db::get_records_by_key("select question from results where session='".$re['id'][0]."' order by id");
         echo'<table style="border: solid #333 1px;"><tr><td style="border: solid #333 1px;">-</td>';
@@ -160,7 +160,7 @@ class results
     {
         if(!empty($this->get[id]))
         {
-            if(!@mysql_query("delete from ".$this->get['page']." where id='".$this->get[id]."'"))
+            if(!@abdoun_mysql_execute("delete from ".$this->get['page']." where id=?", array($this->get['id'])))
             {
                 box::showSuccesMessage('main.php','&page='.$this->get[page].'&class='.$this->get["class"],'عذراً لم يتم الحذف');
                 //print(mysql_error());

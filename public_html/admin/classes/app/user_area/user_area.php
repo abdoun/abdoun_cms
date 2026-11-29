@@ -210,7 +210,7 @@ class user_area
 
             print('<h3>تعديل</h3>');
 
-            $record=mysql_db::get_records_by_key("select * from users where id=".$this->get[id]."");
+            $record=mysql_db::get_records_by_key("select * from users where id=?", array($this->get['id']));
 
         }
 
@@ -296,7 +296,7 @@ class user_area
 
     	 }
 
-		elseif(mysql_db::get_rec_no("users where user='".$this->post['username']."' and pass='".md5($this->post['password'])."' and enabled=2")<1)
+		elseif(mysql_db::get_rec_no("users where user=? and pass=? and enabled=2", array($this->post['username'], md5($this->post['password'])))<1)
 
 		{
 

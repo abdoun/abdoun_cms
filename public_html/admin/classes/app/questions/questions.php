@@ -109,7 +109,7 @@ class questions
         if(!empty($this->get['id']) && !empty($this->get['no']) && !empty($this->get['state']))
         {
             $ordered=$this->get['no'] + ($this->get['state']);
-            mysql_db::exec_query("update ".$this->get['page']." set ordered='".$ordered."' where id='".$this->get['id']."'");
+            mysql_db::exec_query("update ".$this->get['page']." set ordered='".$ordered."' where id=?", array($this->get['id']));
         }
         $this->browse();
     }
@@ -120,7 +120,7 @@ class questions
         {
             $this->case='تعديل';
             print('<h3>تعديل</h3>');
-            $record=mysql_db::get_records_by_key("select * from ".$this->get['page']." where id=".$this->get[id]."");
+            $record=mysql_db::get_records_by_key("select * from ".$this->get['page']." where id=?", array($this->get['id']));
             if($record['type'][0]!=3){$disabled='disabled="disabled";';}else{$disabled="";}
         }
         else
@@ -174,7 +174,7 @@ class questions
     {
         if(!empty($this->get[id]))
         {
-            if(!@mysql_query("delete from ".$this->get['page']." where id='".$this->get[id]."'"))
+            if(!@abdoun_mysql_execute("delete from ".$this->get['page']." where id=?", array($this->get['id'])))
             {
                 box::showSuccesMessage('main.php','&page='.$this->get[page].'&class='.$this->get["class"],'عذراً لم يتم الحذف');
                 //print(mysql_error());

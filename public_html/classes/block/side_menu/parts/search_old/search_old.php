@@ -56,7 +56,7 @@ class search_old
 
         {
 
-            $no=mysql_db::get_rec_no(" search_words where q='".$word."' and language='$l'");
+            $no=mysql_db::get_rec_no(" search_words where q=? and language=?", array($word, $l));
 
             $html.='<a style="text-decoration:underline;font-size:'.($no*2+6).'px;" href="?search=q&q='.$word.'&l='.$l.'&page=search_result&type=search_result">'.$word.'('.$results.')</a>,';
 
@@ -76,7 +76,7 @@ class search_old
 
         {
 
-            $no=mysql_db::get_rec_no(" search_words where q='".$value."' and language='$l'");
+            $no=mysql_db::get_rec_no(" search_words where q=? and language=?", array($value, $l));
 
             //$html.='<a style="text-decoration:underline;font-size:11px;" href="?q='.$value.'&l='.$l.'&page=search_result&type=search_result">'.$value.' ('.$res[results][$key].') ('.$no.')</a><br />';
 
@@ -98,7 +98,7 @@ class search_old
 
         {
 
-            //$no=mysql_db::get_rec_no(" search_words where q='".$value."' and language='$l'");
+            //$no=mysql_db::get_rec_no(" search_words where q=? and language=?", array($value, $l));
 
             $arr['results'][$value]=$res['results'][$key];
 

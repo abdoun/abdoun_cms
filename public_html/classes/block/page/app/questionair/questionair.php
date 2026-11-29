@@ -34,7 +34,7 @@ class questionair
     {
         if($code!='')
         {
-            $re=mysql_db::get_records_by_key("select name from countries where enabled=2 and code='$code'");
+            $re=mysql_db::get_records_by_key("select name from countries where enabled=2 and code=?", array($code));
             return $re[name][0];
         }
         else
@@ -47,7 +47,7 @@ class questionair
     {
         if($id!='')
         {
-            $re=mysql_db::get_records_by_key("select answer from answers where enabled>1 and id='$id'");
+            $re=mysql_db::get_records_by_key("select answer from answers where enabled>1 and id=?", array($id));
             return $re['answer'][0];
         }
         else
@@ -73,7 +73,7 @@ class questionair
     {
         if($id!='')
         {
-            $re=mysql_db::get_records_by_key("select members.name from members left outer join groups_members on groups_members.members=members.id where members.active>1 and members.id='$id'");
+            $re=mysql_db::get_records_by_key("select members.name from members left outer join groups_members on groups_members.members=members.id where members.active>1 and members.id=?", array($id));
             return $re['name'][0];
         }
         else
@@ -172,7 +172,7 @@ class questionair
             $html=$this->navigator($html);
         //}
         ob_start();
-        $res=mysql_db::get_records_by_key("select name,intro from forms where enabled>1 and id='".$this->params['forms']."'");
+        $res=mysql_db::get_records_by_key("select name,intro from forms where enabled>1 and id=?", array($this->params['forms']));
         print('<h2>'.$res[name][0].'</h2><br /><p><b>'.str_replace('\\','',str_replace('\\n','<br />',str_replace('\\r',' ',$res[intro][0]))).'</b></p><br />');
         ?><script type="text/javascript">
         	function validate_(frm)
@@ -210,7 +210,7 @@ class questionair
             </style><form method="post" action="http://<?=$_SERVER['HTTP_HOST'].substr($_SERVER['SCRIPT_NAME'],0,-strlen(_INDEX_PAGE));?>classes/block/page/ajax.php?l=<?=$this->params[l];?>&page=questionair&type=questionair&event=act" id="questionair_us" name="questionair_us" onsubmit="return validate_(this);">
         <table width='100%' id="tab1">
           <?
-          $res=mysql_db::get_records_by_key("select evaluation from forms where enabled>1 and id=".$this->params['forms']."");
+          $res=mysql_db::get_records_by_key("select evaluation from forms where enabled>1 and id=?", array($this->params['forms']));
           form::add_input('forms','hidden','',$this->params['forms']);
           if($res['evaluation'][0]>0)
           {
@@ -218,7 +218,7 @@ class questionair
               form::add_select('spokesman',$this->get_members($res['evaluation'][0]));
               print('</td></tr>');
           }
-          $res=mysql_db::get_records_by_key("select * from questions where `form`='".$this->params['forms']."' and enabled>1 order by ordered asc");
+          $res=mysql_db::get_records_by_key("select * from questions where `form`=? and enabled>1 order by ordered asc", array($this->params['forms']));
           if(count($res[id] ?? array())<1){die('');}
           foreach($res[id] as $key=>$value)
           {
@@ -299,7 +299,7 @@ class questionair
                 $this->post=mysql_db::remove_from_array($this->post,'spokesman');
                 foreach($this->post as $q=>$a)
                 {
-                    mysql_db::exec_query("insert into results set session='".$session."',question='".$q."',answer='".$a."'");
+                    mysql_db::exec_query("insert into results set session=?,question=?,answer=?", array($session, $q, $a));
                 }//print_r($this->post);
                 print('<div style="border-color: #00ff00;border-style: solid;border-width: 1px;color:#00ff00;background-color: #E5FEDA;width:80%;">'._DONE.'</div>');
                 $_SESSION['new_string']='';

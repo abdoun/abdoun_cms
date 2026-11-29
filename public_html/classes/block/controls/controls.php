@@ -324,7 +324,7 @@ class controls
 
         //print_r($this->get);
 
-        $res=mysql_db::get_records_by_key("select rating_no,rating_score from content where id=".$this->get[id]);
+        $res=mysql_db::get_records_by_key("select rating_no,rating_score from content where id=?", array($this->get['id']));
 
         $score=$res['rating_score'][0]+$this->get['score'];
 
@@ -476,9 +476,9 @@ class controls
 
         }
 
-        $num=mysql_db::get_records_by_key("select id from comments where enabled=2 and id_content=".$this->get['id']."");
+        $num=mysql_db::get_records_by_key("select id from comments where enabled=2 and id_content=?", array($this->get['id']));
 
-        $res=mysql_db::get_records_by_key("select * from comments where enabled=2 and id_content=".$this->get['id']." order by ddate desc $limit");
+        $res=mysql_db::get_records_by_key("select * from comments where enabled=2 and id_content=? order by ddate desc $limit", array($this->get['id']));
 
         print('<div class="spacing"></div>');
 

@@ -63,44 +63,42 @@ class search_result
         }
         else
         {   
-        	$re=mysql_query("select 
-        							a.id,
-        							a.title,
-        							a.`type`,
-        							a.body,
-                                    a.descr
-        							from content a
-                                    where 
-        							a.enabled>1
-                                    and (a.`type`<>'') 
-        							and a.language='".$this->params['l']."'
-                                     
-        							and (
-        								a.title like '%".$this->params['q']."%' 
-        								or a.descr like '%".$this->params['q']."%'
-                                        or a.keywords like '%".$this->params['q']."%' 
-        								or a.body like '%".$this->params['q']."%'
-        								)
-        							order by a.ordered ")or print(mysql_error()." 81 ");
-        	$re_sub=mysql_query("select distinct
-        							a.id,
-        							a.parent,
-        							a.title,
-                                    a.descr
-        							from content a 
-                                    where 
-        							a.enabled>1
-                                    and a.`type`='' 
-        							and a.language='".$this->params['l']."'
-                                    
-        							and (
-        								a.title like '%".$this->params['q']."%' 
-        								or a.descr like '%".$this->params['q']."%'
-                                        or a.keywords like '%".$this->params['q']."%'
-                                        or a._author like '%".$this->params['q']."%'
-                                        or a.body like '%".$this->params['q']."%'
-        								)
-        							order by a.ordered ")or print(mysql_error()." 95 ");
+        	$re=abdoun_mysql_execute("select 
+                            a.id,
+                            a.title,
+                            a.`type`,
+                            a.body,
+                            a.descr
+                            from content a
+                            where 
+                            a.enabled>1
+                            and (a.`type`<>'') 
+                            and a.language=?
+                            and (
+                                a.title like ?
+                                or a.descr like ?
+                                or a.keywords like ?
+                                or a.body like ?
+                                )
+                            order by a.ordered", array($this->params['l'], '%'.$this->params['q'].'%', '%'.$this->params['q'].'%', '%'.$this->params['q'].'%', '%'.$this->params['q'].'%'))or print(mysql_error()." 81 ");
+        	$re_sub=abdoun_mysql_execute("select distinct
+                            a.id,
+                            a.parent,
+                            a.title,
+                            a.descr
+                            from content a 
+                            where 
+                            a.enabled>1
+                            and a.`type`='' 
+                            and a.language=?
+                            and (
+                                a.title like ?
+                                or a.descr like ?
+                                or a.keywords like ?
+                                or a._author like ?
+                                or a.body like ?
+                                )
+                            order by a.ordered", array($this->params['l'], '%'.$this->params['q'].'%', '%'.$this->params['q'].'%', '%'.$this->params['q'].'%', '%'.$this->params['q'].'%', '%'.$this->params['q'].'%'))or print(mysql_error()." 95 ");
         	$no=mysql_num_rows($re) + mysql_num_rows($re_sub);
         	print(_RESULTS." : ".$no);
             $this->add_search_word($no);
@@ -111,7 +109,7 @@ class search_result
         	}
         	while($res=mysql_fetch_array($re_sub))
         	{
-        		$re=mysql_fetch_array(mysql_query("select id,title,`type`,body from content where enabled>1 and `type`<>'' and language='".$this->params['l']."' and id=".$res['parent']));
+        		$re=mysql_fetch_array(abdoun_mysql_execute("select id,title,`type`,body from content where enabled>1 and `type`<>'' and language=? and id=?", array($this->params['l'], $res['parent'])));
                 block_::box_border($i++.'- <font size="2">'.$res['title'].'</font><br /><em>'.$res['descr'].'</em> <a href="?l='.$this->params[l].'&id='.$res[id].'&type='.$re['type'].'&page=content&event=view&title='.clean::clean_url($res['title']).'">'._SHOW.'</a>');
         	}
         
@@ -126,7 +124,7 @@ class search_result
         {
             $no=0;
         }
-        $id=mysql_db::get_records_by_key("select id from search_words where q='".$this->params[q]."' and language='".$this->params['l']."'");//print(mysql_error());
+        $id=mysql_db::get_records_by_key("select id from search_words where q=? and language=?", array($this->params['q'], $this->params['l']));//print(mysql_error());
         if($id==false)
         {
             $sql="insert into search_words set q='".$this->params[q]."',results='$no',ip='".$_SERVER['REMOTE_ADDR']."',search_time=Now(),language='".$this->params['l']."'";

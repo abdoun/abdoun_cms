@@ -286,7 +286,7 @@ class login
 
 			}
 
-			elseif(mysql_db::get_rec_no(" members where username='".$this->post['username']."' and password='".$this->post['password']."' and active=2")<1)
+			elseif(mysql_db::get_rec_no(" members where username=? and password=? and active=2", array($this->post['username'], $this->post['password']))<1)
 
 			{
 

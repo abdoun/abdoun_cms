@@ -113,7 +113,7 @@ class register
         <?php
         if(!empty($_SESSION['username']))
         {
-            $res=mysql_db::get_records_by_key("select * from members where username='".$_SESSION['username']."' and active=2");
+            $res=mysql_db::get_records_by_key("select * from members where username=? and active=2", array($_SESSION['username']));
             $this->post['id']=$res['id'][0];
             $this->post['name']=$res['name'][0];
             $this->post['username']=$res['username'][0];
@@ -176,7 +176,7 @@ class register
 			$msg="<span>"._NO_NAME."</span><br />";
             $this->case=false;
 		}
-        if((empty($this->post['username']) && empty($this->post['id'])) || (mysql_db::get_rec_no(" members where username='".$this->post['username']."'")>=1 && empty($this->post['id'])))
+        if((empty($this->post['username']) && empty($this->post['id'])) || (mysql_db::get_rec_no(" members where username=?", array($this->post['username']))>=1 && empty($this->post['id'])))
 		{
 			$msg="<span>"._ERROR." "._USE_UNIQE."</span><br />";
             $this->case=false;
@@ -241,7 +241,7 @@ class register
         }
         else
         {
-            if(mysql_db::get_rec_no(" members where username='".$this->get['username']."'")>=1)
+            if(mysql_db::get_rec_no(" members where username=?", array($this->get['username']))>=1)
             {
                 print(' <font color="#C30A0A"> '._USE_UNIQE.'</font>');
             }

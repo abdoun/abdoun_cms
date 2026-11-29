@@ -94,6 +94,20 @@ class clean
     }
     public static function clean_http_sub_arrays()
     {
+        // These parameters are used as table/column identifiers in legacy
+        // queries, where bound parameters cannot be used. Restrict them to
+        // plain identifiers so a URL cannot inject SQL through an identifier.
+        foreach (array('page', 'class', 'type', 'event') as $abdoun_identifier) {
+            foreach (array('_GET', '_POST', '_REQUEST') as $abdoun_superglobal) {
+                if (isset($GLOBALS[$abdoun_superglobal][$abdoun_identifier])
+                    && !is_array($GLOBALS[$abdoun_superglobal][$abdoun_identifier])
+                ) {
+                    $GLOBALS[$abdoun_superglobal][$abdoun_identifier] = preg_replace(
+                        '/[^A-Za-z0-9_]/', '', $GLOBALS[$abdoun_superglobal][$abdoun_identifier]
+                    );
+                }
+            }
+        }
         $_GET=self::clear_array($_GET);
         $_POST=self::clear_array($_POST);
         // Do not re-escape the login credentials stored in the session.

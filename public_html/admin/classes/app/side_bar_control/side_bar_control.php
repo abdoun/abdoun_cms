@@ -152,7 +152,7 @@ class side_bar_control
     {
         if(!empty($this->get[id]))
         {
-            if(!@mysql_query("delete from ".$this->get['page']." where id='".$this->get[id]."'"))
+            if(!@abdoun_mysql_execute("delete from ".$this->get['page']." where id=?", array($this->get['id'])))
             {
                 box::showSuccesMessage('main.php','&page='.$this->get[page].'&class='.$this->get[page],'عذراً لم يتم الحذف');
                 //print(mysql_error());

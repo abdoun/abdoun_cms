@@ -13,11 +13,11 @@ class mysql_db
         mysql_query("SET character_set_server=utf8");
         mysql_select_db($dbname) or die(mysql_error());
     }
-    public static function get_records($query)
+    public static function get_records($query, $params = null)
 
     {
        //$query=mysql_real_escape_string($query);
-       $re=mysql_query("$query")or print(mysql_error()." 19 ");
+       $re=abdoun_mysql_execute($query, $params)or print(mysql_error()." 19 ");
        if(mysql_num_rows($re)>0)
     	{
     		while($res=mysql_fetch_row($re))
@@ -34,11 +34,11 @@ class mysql_db
     	 return false;
     	}
     }
-    public static function get_records_to_row($query)
+    public static function get_records_to_row($query, $params = null)
 
     {
        //$query=mysql_real_escape_string($query);
-       $re=mysql_query("$query")or print(mysql_error()." 19 ");
+       $re=abdoun_mysql_execute($query, $params)or print(mysql_error()." 19 ");
        if(mysql_num_rows($re)>0)
     	{
     		while($res=mysql_fetch_row($re))
@@ -52,13 +52,13 @@ class mysql_db
     	 return false;
     	}
     }
-    public static function get_records_by_key($query)
+    public static function get_records_by_key($query, $params = null)
 
     {
         //print("$query<br />");
         //$query=mysql_real_escape_string($query);
         //$re=mysql_query($query)or print(mysql_error()." 40 <br />$query<br />");
-        $re=mysql_query($query);
+        $re=abdoun_mysql_execute($query, $params);
         if(mysql_num_rows($re)>0)
     	{
     		while($res=mysql_fetch_array($re))
@@ -83,7 +83,7 @@ class mysql_db
     {
         //print("$query<br />");
         //$query=mysql_real_escape_string($query);
-        $re=mysql_query($query)or print(mysql_error()." 40 ");
+        $re=abdoun_mysql_execute($query, $params)or print(mysql_error()." 40 ");
         if(mysql_num_rows($re)>0)
     	{
     		while($res=mysql_fetch_array($re))
@@ -113,11 +113,11 @@ class mysql_db
          $no=mysql_fetch_row(mysql_query("select max($field) from $table $query"));
          return $no[0]+1;
     }
-    public static function get_rec_no($table)
+    public static function get_rec_no($table, $params = null)
 
     {
         //$table=mysql_real_escape_string($table);
-	   $resultrec=mysql_query("select count(*) from $table") or die(mysql_error());
+	   $resultrec=abdoun_mysql_execute("select count(*) from $table", $params) or die(mysql_error());
 	   $resrec=mysql_fetch_row($resultrec);
 			if(!$resrec[0])
             {
@@ -240,13 +240,13 @@ class mysql_db
             return false;
         }
     }        
-    public static function exec_query($query)
+    public static function exec_query($query, $params = null)
 
     {
         if(!empty($query))
         {
             //$query=mysql_real_escape_string($query);
-            return mysql_query($query);
+            return abdoun_mysql_execute($query, $params);
         }
         else
         {
@@ -272,9 +272,9 @@ class mysql_db
             return false;
         }
     }
-    public static function records($query)
+    public static function records($query, $params = null)
     {
-        $res = mysql_query('select count(*) from '.$query);
+        $res = abdoun_mysql_execute('select count(*) from '.$query, $params);
         $row = mysql_fetch_row($res);
 
         return $row ? (int) $row[0] : 0;

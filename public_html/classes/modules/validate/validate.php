@@ -58,7 +58,7 @@ class validate
     {
     	if(!empty($session))
     	{
-    		if(mysql_db::records(" members where username='".$session."' and active=2")<1)
+    		if(mysql_db::records(" members where username=? and active=2", array($session))<1)
     		{
     			return false;
     		}

@@ -261,7 +261,7 @@ class vote
 
 			}
 
-			elseif(!mysql_query("update vote set ".$this->post['answerr']."=".$this->post['answerr']."+1,voters=".$this->post['voters']."+1 where id='".$this->post['id']."'"))
+			elseif(!abdoun_mysql_execute("update vote set ".(preg_match('/^vo(10|[1-9])$/',$this->post['answerr'])?$this->post['answerr']:'vo2')."=".(preg_match('/^vo(10|[1-9])$/',$this->post['answerr'])?$this->post['answerr']:'vo2')."+1,voters=? where id=?", array($this->post['voters'],$this->post['id'])))
 
 			{
 

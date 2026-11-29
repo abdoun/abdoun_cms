@@ -164,6 +164,29 @@ if (!function_exists('mysql_escape_string')) {
     }
 }
 
+/**
+ * Run a query with bound parameters. Uses mysqli_execute_query (PHP 8.2+),
+ * which prepares, binds and executes in one step and returns the same
+ * mysqli_result object the legacy mysql_* shim returns.
+ *
+ * $params is a positional array of values for the `?` placeholders in $sql.
+ * Values are sent separately from the SQL text, so they cannot alter it.
+ */
+if (!function_exists('abdoun_mysql_execute')) {
+    function abdoun_mysql_execute($sql, $params = null)
+    {
+        $link = abdoun_mysql_link();
+        if (!$link) {
+            return false;
+        }
+        if (!is_array($params) || !$params) {
+            return @mysqli_query($link, (string) $sql);
+        }
+
+        return @mysqli_execute_query($link, (string) $sql, array_values($params));
+    }
+}
+
 if (!function_exists('mysql_fetch_array')) {
     function mysql_fetch_array($result, $result_type = MYSQLI_BOTH)
     {

@@ -21,7 +21,7 @@ class search
     static function get_last_search_words($l='')
 
     {
-        $res=mysql_db::get_records_by_key("select q,results,no from search_words where language='$l' order by search_time desc limit 10");
+        $res=mysql_db::get_records_by_key("select q,results,no from search_words where language=? order by search_time desc limit 10", array($l));
         foreach($res[q] as $key=>$word)
         {
             //$html.='<a style="text-decoration:underline;font-size:'.($res['no'][$key]*2+6).'px;" href="?q='.$word.'&l='.$l.'&page=search_result&type=search_result">'.$word.'('.$res['results'][$key].')</a>, ';
@@ -32,7 +32,7 @@ class search
     static function get_most_results_search_words($l='')
 
     {
-        $res=mysql_db::get_records_by_key("select q,results,no from search_words where language='$l' order by results desc limit 10");
+        $res=mysql_db::get_records_by_key("select q,results,no from search_words where language=? order by results desc limit 10", array($l));
         foreach($res[q] as $key=>$word)
         {
             //$html.='<a style="text-decoration:underline;font-size:'.($res['no'][$key]*2+6).'px;" href="?q='.$word.'&l='.$l.'&page=search_result&type=search_result">'.$word.'('.$res['results'][$key].')</a>, ';
@@ -43,7 +43,7 @@ class search
     static function get_max_search_words($l='')
 
     {
-        $res=mysql_db::get_records_by_key("select q,results,no from search_words where language='$l' order by no desc limit 10");
+        $res=mysql_db::get_records_by_key("select q,results,no from search_words where language=? order by no desc limit 10", array($l));
         foreach($res[q] as $key=>$word)
         {
             //$html.='<a style="text-decoration:underline;font-size:'.($res['results'][$key]*2+6).'px;" href="?q='.$word.'&l='.$l.'&page=search_result&type=search_result">'.$word.'('.$res['no'][$key].')</a>, ';
