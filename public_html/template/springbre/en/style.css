@@ -2028,3 +2028,12 @@ div.art-footer img
 /* end LayoutCell, content */
 
 
+
+/* Demo header title */
+div.art-logo { left: 150px; margin-left: 0; top: 70px; }
+.art-logo-name a {
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+    font-size: 22px;
+}
