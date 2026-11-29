@@ -34,7 +34,7 @@ class controls
 
         {
 
-            $this->$get['event']();
+            $this->{$get['event']}();
 
         }
 

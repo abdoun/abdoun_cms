@@ -16,7 +16,7 @@ class facebook
         $this->post=$post;               
         if(!empty($get['event']))
         {
-            $this->$get['event']();
+            $this->{$get['event']}();
         }
         else
         {

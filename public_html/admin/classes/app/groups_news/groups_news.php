@@ -19,7 +19,7 @@ class groups_news
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {
@@ -68,7 +68,7 @@ class groups_news
         print('<div style="text-align:right;font-family: tahoma;font-size: 10px;">');
         //$record=mysql_db::get_records_by_key("select * from ".$this->get[page]." where members=".$this->get[id]."");
         $records=mysql_db::exec_query("select groups.name as `group`,groups.id as group_id,groups_news.news as news
-                                                FROM groups 
+                                                FROM `groups` 
                                                 left outer join groups_news ON groups.id=groups_news.groups and groups_news.news='".$this->get[id]."'
                                                 left outer join content ON content.id=groups_news.news and content.id='".$this->get[id]."' 
                                                 where groups.enabled=2");

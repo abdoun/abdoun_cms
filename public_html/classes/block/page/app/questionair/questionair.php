@@ -22,7 +22,7 @@ class questionair
             $this->country=$this->get_country();
             if(!empty($this->params['event']))
             {
-                $this->$arr['event']();
+                $this->{$arr['event']}();
             }
             else
             {

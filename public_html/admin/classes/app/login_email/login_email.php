@@ -20,7 +20,7 @@ class login_email
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {

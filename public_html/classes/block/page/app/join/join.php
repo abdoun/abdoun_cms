@@ -17,7 +17,7 @@ class join
         $this->post=$post;        
         if(!empty($this->params['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {

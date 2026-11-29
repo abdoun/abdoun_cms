@@ -34,7 +34,7 @@ class login
 
         {
 
-            $this->$get['event']();
+            $this->{$get['event']}();
 
         }
 

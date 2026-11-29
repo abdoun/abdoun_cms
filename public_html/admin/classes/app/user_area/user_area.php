@@ -24,7 +24,7 @@ class user_area
 
     
 
-    protected $status = Array(1=>_activate,2=>deactivate);
+    protected $status = Array(1=>'_activate',2=>'deactivate');
 
     protected $permission = Array('manager'=>'manager','admin'=>'admin','supervisor'=>'supervisor');
 
@@ -42,7 +42,7 @@ class user_area
 
         {
 
-            $this->$arr['event']();
+            $this->{$arr['event']}();
 
         }
 

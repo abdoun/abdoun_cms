@@ -34,7 +34,7 @@ class vote
 
         {
 
-            $this->$get['event']();
+            $this->{$get['event']}();
 
         }
 

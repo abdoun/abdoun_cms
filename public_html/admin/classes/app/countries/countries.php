@@ -19,7 +19,7 @@ class countries
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {

@@ -31,7 +31,7 @@ class content
         //$this->get_brand($this->params['id']);
         if(!empty($this->params['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {

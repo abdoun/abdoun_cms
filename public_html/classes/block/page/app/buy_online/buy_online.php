@@ -38,7 +38,7 @@ class buy_online
 
         {
 
-            $this->$arr['event']();
+            $this->{$arr['event']}();
 
         }
 

@@ -18,7 +18,7 @@ class register
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$get['event']();
+            $this->{$get['event']}();
         }
         else
         {

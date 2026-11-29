@@ -20,7 +20,7 @@ class questions
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {
@@ -44,12 +44,12 @@ class questions
     {
         if($id=='')
         {
-            $re=mysql_db::get_records_to_row("select id,name from groups where enabled>1 order by name asc");
+            $re=mysql_db::get_records_to_row("select id,name from `groups` where enabled>1 order by name asc");
             return $re;
         }
         else
         {
-            $re=mysql_db::get_records_by_key("select id,name from groups where id=$id");
+            $re=mysql_db::get_records_by_key("select id,name from `groups` where id=$id");
             return $re[name][0];
         }        
     }

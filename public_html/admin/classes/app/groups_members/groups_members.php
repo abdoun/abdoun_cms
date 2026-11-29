@@ -19,7 +19,7 @@ class groups_members
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$arr['event']();
+            $this->{$arr['event']}();
         }
         else
         {
@@ -68,7 +68,7 @@ class groups_members
         print('<div style="border-style:solid;border-color:#c6;border-width: 1px;">');
         //$record=mysql_db::get_records_by_key("select * from ".$this->get[page]." where members=".$this->get[id]."");
         $records=mysql_db::exec_query("select groups.name as `group`,groups.id as group_id,members.id as member_id 
-                                                FROM groups 
+                                                FROM `groups` 
                                                 left outer join groups_members ON groups.id=groups_members.groups and groups_members.members='".$this->get[id]."'
                                                 left outer join members ON members.id=groups_members.members and members.id='".$this->get[id]."' 
                                                 where groups.enabled=2");

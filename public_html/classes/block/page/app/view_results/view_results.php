@@ -20,7 +20,7 @@ class view_results
             $this->post=$post;
             if(!empty($this->get['event']))
             {
-                $this->$get['event']();
+                $this->{$get['event']}();
             }
             else
             {
@@ -101,7 +101,7 @@ class view_results
     protected function navigator($html)
     {        
         ob_start();
-        print(_view_results);
+        print('_view_results');
         $caption = ob_get_contents();
         //$caption='<img src="images/flower.png" align="'._ALIGN.'" /> &nbsp;'.$caption;
         ob_end_clean();
@@ -110,9 +110,9 @@ class view_results
     protected function set_meta_desc()
     {
         //$res=mysql_db::get_records_by_key("select sitename,keywords,description from languages where id='".$this->get['l']."' and enabled=2");
-        define('_KEYWORDS',_view_results);
-        define('_DESCRIPTION',_view_results);
-        define('_TITLE_PAGE',_view_results);
+        define('_KEYWORDS','_view_results');
+        define('_DESCRIPTION','_view_results');
+        define('_TITLE_PAGE','_view_results');
     }
     protected function browse($msg='')
     {

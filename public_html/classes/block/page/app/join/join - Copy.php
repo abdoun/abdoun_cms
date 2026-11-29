@@ -36,7 +36,7 @@ class join
 
         {
 
-            $this->$arr['event']();
+            $this->{$arr['event']}();
 
         }
 

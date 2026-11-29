@@ -4,3 +4,6 @@ default-character-set=utf8
 [mysqld]
 character-set-server=utf8
 collation-server=utf8_unicode_ci
+# The application predates MySQL 8's strict defaults (ONLY_FULL_GROUP_BY,
+# NO_ZERO_DATE, ...). Keep the legacy behaviour it was written against.
+sql_mode=NO_ENGINE_SUBSTITUTION

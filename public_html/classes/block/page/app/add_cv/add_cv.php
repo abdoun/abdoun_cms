@@ -22,7 +22,7 @@ class add_cv
         $this->post=$post;
         if(!empty($this->get['event']))
         {
-            $this->$get['event']();
+            $this->{$get['event']}();
         }
         else
         {
