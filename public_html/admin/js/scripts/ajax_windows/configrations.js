@@ -1,5 +1,20 @@
 // JavaScript Document
-var Ajax_Windows = new Object();
+var Ajax_Windows = new Object();
+
+// Size popups from the browser viewport, not the physical screen: a
+// non-maximised browser window otherwise gets a dialog larger than itself.
+Ajax_Windows.windowSize = function() {
+  var vw = window.innerWidth || document.documentElement.clientWidth || screen.width;
+  var vh = window.innerHeight || document.documentElement.clientHeight || screen.height;
+  var width = Math.max(320, Math.min(Math.round(vw * 90 / 100), 1200));
+  var height = Math.max(240, Math.min(Math.round(vh * 85 / 100) - 60, 800));
+  return {
+    width: width,
+    height: height,
+    left: Math.max(0, Math.round((vw - width) / 2))
+  };
+};
+
 
 
 Ajax_Windows.win1 = null;
@@ -16,13 +31,11 @@ Ajax_Windows.win1 = null;
 Ajax_Windows.openMainWindow = function(url,div,title1) {
 	   // var win = null;
 	//   alert(url);
-  var index = 1;
-	  width = screen.width * 80 / 100;
-	  width1 = width / 2;
-	  height = screen.height * 80 / 100 - 150;
-	  
-	  
-	  left = screen.width / 2 - width1;
+  var index = 1;
+  var dims = Ajax_Windows.windowSize();
+  width = dims.width;
+  height = dims.height;
+  left = dims.left;
 	  
 	  
 	 // debug($('modal_window_content'))
@@ -47,13 +60,11 @@ Ajax_Windows.openMainWindow = function(url,div,title1) {
 
   Ajax_Windows.openModalDialog1 = function(url,div,title1) {
 	   // var win = null;
-  var index = 1;
-	  width = screen.width * 80 / 100;
-	  width1 = width / 2;
-	  height = screen.height * 80 / 100 - 150;
-	  
-	  
-	  left = screen.width / 2 - width1;
+  var index = 1;
+  var dims = Ajax_Windows.windowSize();
+  width = dims.width;
+  height = dims.height;
+  left = dims.left;
 	  
 	  
 	 // debug($('modal_window_content'))
@@ -77,13 +88,11 @@ Ajax_Windows.openMainWindow = function(url,div,title1) {
   
   Ajax_Windows.openModalDialog2 = function(url,div,title1) {
 	   // var win = null;
-  var index = 1;
-	  width = screen.width * 80 / 100;
-	  width1 = width / 2;
-	  height = screen.height * 80 / 100 - 150;
-	  
-	  
-	  left = screen.width / 2 - width1;
+  var index = 1;
+  var dims = Ajax_Windows.windowSize();
+  width = dims.width;
+  height = dims.height;
+  left = dims.left;
 	  
 	  
 	 // debug($('modal_window_content'))
@@ -169,7 +178,7 @@ Ajax_Windows.mainWindow.setDestroyOnClose();
   
   Ajax_Windows.openCubeMain = function(url,div,title1){
 		 
-		fwidth = screen.width;
+		fwidth = window.innerWidth || document.documentElement.clientWidth || screen.width;
 		//height = window.top.frames['modal_window1'].style.height;
 		//alert(width);
 		width = 500;
