@@ -101,14 +101,7 @@ class inclusion
         include_once($filename);
         if(class_exists($get['class']))
         {
-            if(!$post)
-            {
-                return New $get['class']($get);
-            }
-            else
-            {
-                return New $get['class']($get,$post);
-            }
+            return  New $get['class']($get,$post);
         }        
     }
     static function construct_class_file_config($folder,$filename,$get,$post='')

@@ -252,21 +252,7 @@ class inclusion
 
         {
 
-            if(!$post)
-
-            {
-
-                return New $get['type']($get);
-
-            }
-
-            else
-
-            {
-
-                return New $get['type']($get,$post);
-
-            }
+            return  New $get['type']($get,$post);
 
         }        
 
@@ -284,21 +270,7 @@ class inclusion
 
             ob_start();
 
-            if(!$post)
-
-            {
-
-                $obj= New $get['type']($get);
-
-            }
-
-            else
-
-            {
-
-                $obj= New $get['type']($get,$post);
-
-            }
+            $obj= New $get['type']($get,$post);
 
             $content = ob_get_contents();
 
