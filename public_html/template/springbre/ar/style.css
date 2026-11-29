@@ -813,6 +813,9 @@ ul.art-hmenu
 .art-content-layout .art-layout-cell, .art-content-layout .art-layout-cell .art-content-layout .art-layout-cell{display: table-cell;}
 .art-layout-cell .art-layout-cell{display: block;}
 .art-content-layout-row {display: table-row;}
+/* Keep the column order stable (content first, sidebar second on the right).
+   direction:rtl on the row would swap the table cells and make the page jump. */
+.art-content-layout-row {direction: ltr;}
 .art-layout-glare{position:relative;}/* end Layout */
 
 /* begin Box, Block, VMenuBlock */
