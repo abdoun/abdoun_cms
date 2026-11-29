@@ -54,6 +54,17 @@ if (!defined('MYSQL_BOTH')) {
 }
 
 /**
+ * MySQL 8 made GROUPS a reserved keyword. The application builds table names
+ * dynamically from the `page` URL parameter, so a plain `from groups` can be
+ * produced by many call sites. Quote that identifier as it goes through the
+ * query layer; other table names from the same parameter are unaffected.
+ */
+function abdoun_mysql_fix_identifiers($sql)
+{
+    return preg_replace('/\b(from|into|update|join)\s+groups\b/i', '$1 `groups`', (string) $sql);
+}
+
+/**
  * Resolve the connection a legacy mysql_* call should use.
  * mysql_* always worked on the "last opened" connection when no link was
  * passed, so we keep that connection in a global slot.
@@ -119,7 +130,7 @@ if (!function_exists('mysql_query')) {
     {
         $link = abdoun_mysql_link($link);
 
-        return $link ? @mysqli_query($link, (string) $query) : false;
+        return $link ? @mysqli_query($link, abdoun_mysql_fix_identifiers($query)) : false;
     }
 }
 
@@ -179,11 +190,12 @@ if (!function_exists('abdoun_mysql_execute')) {
         if (!$link) {
             return false;
         }
+        $sql = abdoun_mysql_fix_identifiers($sql);
         if (!is_array($params) || !$params) {
-            return @mysqli_query($link, (string) $sql);
+            return @mysqli_query($link, $sql);
         }
 
-        return @mysqli_execute_query($link, (string) $sql, array_values($params));
+        return @mysqli_execute_query($link, $sql, array_values($params));
     }
 }
 
