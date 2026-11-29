@@ -9,7 +9,7 @@ The public site is bilingual (English / Arabic) and uses the `springbre` Artiste
 | Component | Version / detail |
 | --- | --- |
 | Web | PHP 8.4.28 + Apache 2 (`php:8.4.28-apache`) |
-| Database | MySQL 5.7 (`mysql:5.7`), database `framework` |
+| Database | MySQL 8.4 (`mysql:8.4`), database `framework` |
 | Extensions | `mysqli`, `gd`; short open tags (`<?`) enabled; legacy `mysql_*`/`mcrypt` calls served by `init_conf/php84_compat.php` |
 | Front end | XHTML templates, jQuery, CSS (`style.css` + `style.responsive.css`) |
 | Admin | `/admin`, HTML frames loaded through AJAX |
@@ -22,14 +22,24 @@ docker-compose up -d --build
 
 Open: <http://localhost:8085>
 
+The demo admin is at <http://localhost:8085/admin/> (login `manager` / `123`, with the image CAPTCHA). The first visit shows a bilingual demo/privacy notice that must be accepted; a small tab at the bottom corner reopens it.
+
+For a clean rebuild from the current seed data:
+
+```bash
+docker-compose down
+docker volume rm abdoun_cms_db_data8   # optional: discards local DB changes
+docker-compose up -d --build
+```
+
 ## Services
 
 | Service | Image / build | Host port | Container port |
 | --- | --- | --- | --- |
 | `web` | `build: .` (Dockerfile) | `8085` | `80` |
-| `db` | `mysql:5.7` | — (exposed in earlier revisions) | `3306` |
+| `db` | `mysql:8.4` | — (exposed in earlier revisions) | `3306` |
 
-Both services use `restart: unless-stopped`. MySQL `root` password is `root`; the container exposes the `framework` database.
+Both services use `restart: unless-stopped`. MySQL `root` password is `root`; the container exposes the `framework` database. The named volume is `db_data8` — a fresh volume is intentional, so a MySQL 5.7 data directory is never upgraded in place. An older `db_data` volume from previous revisions is left untouched. `mysql-utf8.cnf` sets a permissive `sql_mode` because the application predates MySQL 8's strict defaults.
 
 ## Database
 
@@ -44,7 +54,9 @@ The `content` table is the hub: its `type`, `parent`, `permission`, `header_menu
 ```text
 .
 ├── docker-compose.yml, Dockerfile, mysql-utf8.cnf
-├── init_conf/config.inc.php          # front-end bootstrap: Allconstants + inclusion
+├── init_conf/
+│   ├── config.inc.php                # front-end bootstrap: Allconstants + inclusion
+│   └── php84_compat.php              # PHP 8.4 compatibility layer (auto_prepend_file)
 ├── admin_init_conf/                  # admin bootstrap + SQL seed
 └── public_html/
     ├── index.php                     # public front controller
@@ -202,7 +214,7 @@ Reusable classes under `public_html/classes/modules/` (each folder holds `config
 | `mysql_db` | MySQL connection (UTF-8), select/insert/update/delete helpers |
 | `clean` | Request sanitising (`clean_http_sub_arrays`, `burn`) |
 | `validate` | Field validation (`verify`) |
-| `crypt`, `crypt_aes` | Encryption helpers (mcrypt / MySQL `AES_ENCRYPT`) |
+| `crypt`, `crypt_aes` | Encryption helpers (mcrypt shimmed to OpenSSL / MySQL `AES_ENCRYPT`) |
 | `upload` | File upload handling |
 | `form` | HTML form building helpers |
 | `datagrid` | Data-grid rendering helper |
@@ -249,12 +261,12 @@ Each admin app follows the same pattern: `config.php` (metadata/order), `<app>.p
 
 `template/springbre/{en,ar}/` contains the front-end theme:
 
-- `tpl.html` — page skeleton with custom tags (`<header_tag />`, `<right_tag />`, `<body_tag />`, `<footer_tag />`, `<marquee_tag />`).
+- `tpl.html` — page skeleton with custom tags (`<header_tag />`, `<right_tag />`, `<body_tag />`, `<footer_tag />`, `<marquee_tag />`). The previously empty `.art-logo-name` now shows the centered header title **Demo Old CMS** in both languages.
 - `style.css` — original fixed-width (1100px) Artisteer stylesheet.
-- `style.responsive.css` — responsive layer (fluid canvas, 980/760/480px breakpoints, mobile menu, fluid news ticker). The filename starts with `style.` so `index.php` rewrites it to an absolute URL with the same rule used for `style.css`.
+- `style.responsive.css` — responsive layer (fluid canvas, 980/760/480px breakpoints, mobile menu, fluid news ticker). The filename starts with `style.` so `index.php` rewrites it to an absolute URL with the same rule used for `style.css`; both URLs carry a `?v=` cache-buster so theme changes are visible without a hard refresh.
 - `images/header-banner.jpg` — text-free header artwork used by both languages; the original `icon.png` is layered on top of it (left in English, right in Arabic).
 
-Branch `en` is LTR and `ar` is RTL; the Arabic stylesheet overrides alignment, floats and submenu borders. The admin area follows the same approach: `admin/template/adminpage/{en,ar}/tpl.html` plus the responsive rules appended to `style.css` (the copy at `admin/template/adminpage/style.css` is used on the first visit, before the language cookie is set). `admin/index.php` selects both the template and the assets from the session language, so switching language takes effect on the same request. Most admin apps have hardcoded Arabic UI strings; `admin/language/translations.en.php` maps those phrases to English and is applied by `admin/index.php` and `admin/main.php` when the English language is active. Content stored in the database (for example Arabic article titles) is left untouched. The English and first-visit stylesheets also override the original RTL-oriented text alignment so `l=en` renders left-aligned.
+Branch `en` is LTR and `ar` is RTL; the Arabic stylesheet overrides alignment, floats and submenu borders. `.art-content-layout-row` is forced back to `direction: ltr` in both themes so the content/sidebar cell order stays fixed (sidebar on the right in Arabic) instead of flipping on hover or resize; cell contents keep their own RTL text direction. The admin area follows the same approach: `admin/template/adminpage/{en,ar}/tpl.html` plus the responsive rules appended to `style.css` (the copy at `admin/template/adminpage/style.css` is used on the first visit, before the language cookie is set). `admin/index.php` selects both the template and the assets from the session language, so switching language takes effect on the same request. Most admin apps have hardcoded Arabic UI strings; `admin/language/translations.en.php` maps those phrases to English and is applied by `admin/index.php` and `admin/main.php` when the English language is active. Content stored in the database (for example Arabic article titles) is left untouched. The English and first-visit stylesheets also override the original RTL-oriented text alignment so `l=en` renders left-aligned.
 
 ## Demo notice / cookie consent
 
@@ -283,6 +295,10 @@ confidential data through the site's forms - use fictional test data only**.
 - `init_conf/php84_compat.php` is loaded for every request via `auto_prepend_file`. It maps the removed `mysql_*` API to `mysqli`, `mcrypt` to OpenSSL, and replaces PHP 5-only functions (`ereg`, `each`, magic quotes). Bareword array constants such as `$modules[mysql_db]` are also declared there. It is a compatibility bridge, not a modernisation: SQL is still largely unescaped, so treat the code as legacy.
 - Methods that PHP 5 allowed to be called statically are now declared `static`; `count()` calls on possibly-null query results are guarded with `?? array()`.
 - **Security phase 1**: `mysql_db` helpers accept an optional positional `$params` array and run those queries through `mysqli_execute_query()` (bound `?` parameters). Authentication, registration, search, questionnaire, content-ID lookups, vote and admin ID/value queries now bind their request values. `clean::clean_http_sub_arrays()` also restricts `page`/`class`/`type`/`event` to plain identifiers because those are used as table names where binding is impossible. Remaining string-built queries (mostly `add_edit_rec()` write paths and dynamic `ORDER BY` fragments) are still candidates for a later pass.
+- MySQL 8 reserves `GROUPS` as a keyword. `abdoun_mysql_fix_identifiers()` in the compatibility layer backticks it in `from`/`into`/`update`/`join` clauses so the dynamic `page=groups` admin queries keep working.
+- Placeholder `javascript://` links were replaced with `javascript:void(0)`; page-app constructors now always receive the POST array, and dynamically called methods are entered as `$this->{$arr['event']}()` so the PHP 7 uniform-variable-syntax change does not break them.
+- The admin popup sizes itself from the browser viewport (not the physical screen) and its script is cache-busted. Native `title` tooltips were removed from public menu/ticker links.
+- The news ticker needs at least two records to animate. The seed data flags three English pages (`join us`, `Sitemap`, `Contact Us`) for the ticker, matching the Arabic set. `.htaccess` rewrite rules use `[NC,B]` so encoded spaces/UTF-8 search terms do not produce Apache 403s.
 - Files named `* - Copy.php`, `*_old.php` and `backup*.php` are historical copies kept in the tree.
 - `docker-compose.yml` mounts the working directory into `/var/www/html`, so template edits are live without rebuilding.
 - The admin **Sitemap** app writes `public_html/sitemap.xml`. URLs are built from the request host (including the port, e.g. `http://localhost:8085/`), without a forced `www.` prefix. `docker-compose.yml` makes the file writable for Apache at container startup so generation works from a fresh checkout.
