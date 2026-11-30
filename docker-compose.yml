@@ -1,6 +1,7 @@
 services:
   web:
     build: .
+    container_name: abdoun_cms-web
     restart: unless-stopped
     command: 'sh -c "chmod a+w /var/www/html/public_html/sitemap.xml 2>/dev/null || true; chmod a+w /var/www/html/public_html/classes/block/side_menu/parts/*/config.php 2>/dev/null || true; exec apache2-foreground"'
     ports:
@@ -12,14 +13,28 @@ services:
 
   db:
     image: mysql:8.4
+    container_name: abdoun_cms-db
     restart: unless-stopped
+    # Keep MySQL from crowding out the other containers on this host.
+    mem_limit: 256M
+    mem_reservation: 128M
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 128M
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: framework
     volumes:
-      - db_data8:/var/lib/mysql
+      - db_data:/var/lib/mysql
       - ./admin_init_conf/framework.sql:/docker-entrypoint-initdb.d/framework.sql
       - ./mysql-utf8.cnf:/etc/mysql/conf.d/utf8.cnf:ro
 
 volumes:
-  db_data8:
+  db_data:
+    # External volume: "docker compose down -v" will NOT delete it, so a
+    # push/restart cannot reset the site content back to framework.sql.
+    external: true
+    name: abdoun_cms_db_data

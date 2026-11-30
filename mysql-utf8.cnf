@@ -7,3 +7,21 @@ collation-server=utf8_unicode_ci
 # The application predates MySQL 8's strict defaults (ONLY_FULL_GROUP_BY,
 # NO_ZERO_DATE, ...). Keep the legacy behaviour it was written against.
 sql_mode=NO_ENGINE_SUBSTITUTION
+
+# Minimal-memory profile: this CMS is small and the host runs many containers.
+innodb_buffer_pool_chunk_size=4M
+innodb_buffer_pool_size=16M
+innodb_redo_log_capacity=8M
+innodb_log_buffer_size=1M
+innodb_flush_log_at_trx_commit=2
+innodb_thread_concurrency=2
+max_connections=10
+table_open_cache=16
+thread_cache_size=1
+tmp_table_size=4M
+max_heap_table_size=4M
+sort_buffer_size=64K
+join_buffer_size=64K
+read_buffer_size=32K
+read_rnd_buffer_size=64K
+performance_schema=OFF

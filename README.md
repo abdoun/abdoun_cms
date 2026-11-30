@@ -24,22 +24,39 @@ Open: <http://localhost:8085>
 
 The demo admin is at <http://localhost:8085/admin/> (login `manager` / `123`, with the image CAPTCHA). The first visit shows a bilingual demo/privacy notice that must be accepted; a small tab at the bottom corner reopens it.
 
-For a clean rebuild from the current seed data:
+Rebuild/restart without losing content:
+
+```bash
+docker-compose up -d --build
+```
+
+To reset to `framework.sql` deliberately, delete the external volume first (this **discards all local edits**):
 
 ```bash
 docker-compose down
-docker volume rm abdoun_cms_db_data8   # optional: discards local DB changes
+docker volume rm abdoun_cms_db_data
 docker-compose up -d --build
 ```
+
+A plain `docker-compose down -v` does **not** remove an external volume, so normal restarts/updates keep your content.
 
 ## Services
 
 | Service | Image / build | Host port | Container port |
 | --- | --- | --- | --- |
-| `web` | `build: .` (Dockerfile) | `8085` | `80` |
-| `db` | `mysql:8.4` | — (exposed in earlier revisions) | `3306` |
+| `web` | `build: .` (Dockerfile), container `abdoun_cms-web` | `8085` | `80` |
+| `db` | `mysql:8.4`, container `abdoun_cms-db` | — (exposed in earlier revisions) | `3306` |
 
-Both services use `restart: unless-stopped`. MySQL `root` password is `root`; the container exposes the `framework` database. The named volume is `db_data8` — a fresh volume is intentional, so a MySQL 5.7 data directory is never upgraded in place. An older `db_data` volume from previous revisions is left untouched. `mysql-utf8.cnf` sets a permissive `sql_mode` because the application predates MySQL 8's strict defaults.
+Both services use `restart: unless-stopped`. MySQL `root` password is `root`; the container exposes the `framework` database. MySQL data lives in the **external Docker volume `abdoun_cms_db_data`**, outside the project folder. Because it is external, `docker compose down -v` does **not** delete it, so a push/CasaOS restart cannot re-import `framework.sql` over your edits. On a fresh machine, create it once before the first `up` (the empty volume then triggers the normal `framework.sql` import):
+
+```bash
+docker volume create abdoun_cms_db_data
+docker-compose up -d --build
+```
+
+Deliberately removing that volume is the only way to reset to the seed SQL. The obsolete MySQL 5.7 volume of the same name was removed when this volume was introduced; the previous `abdoun_cms_db_data8` copy is left untouched as a fallback.
+
+`mysql-utf8.cnf` sets a permissive `sql_mode` (the app predates MySQL 8 strict defaults) and a low-memory profile: 64 MB InnoDB buffer pool, 30 connections, `performance_schema=OFF`. The `db` service is capped at 512 MB (256 MB reservation) so it does not crowd out the other containers; measured usage is about 120–130 MB.
 
 ## Database
 
