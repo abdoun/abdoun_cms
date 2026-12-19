@@ -1,4 +1,4 @@
-FROM php:8.4.28-apache
+FROM php:8.4.29-apache
 
 # Extensions used by the application. The legacy mysql_*/mcrypt APIs are
 # provided by init_conf/php84_compat.php (see auto_prepend_file below).

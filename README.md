@@ -1,6 +1,6 @@
 # Abdoun CMS
 
-A small, database-driven CMS originally built in procedural-era PHP 5.6 and now running on PHP 8.4.28 (containerized with Docker). Content, languages, menus, forms, members and votes live in MySQL; presentation is assembled from folder-based PHP *modules* and *blocks* plus HTML templates with tag placeholders.
+A small, database-driven CMS originally built in procedural-era PHP 5.6 and now running on PHP 8.4.29 (containerized with Docker). Content, languages, menus, forms, members and votes live in MySQL; presentation is assembled from folder-based PHP *modules* and *blocks* plus HTML templates with tag placeholders.
 
 The public site is bilingual (English / Arabic) and uses the `springbre` Artisteer-derived template, now extended with a responsive layer.
 
@@ -8,7 +8,7 @@ The public site is bilingual (English / Arabic) and uses the `springbre` Artiste
 
 | Component | Version / detail |
 | --- | --- |
-| Web | PHP 8.4.28 + Apache 2 (`php:8.4.28-apache`) |
+| Web | PHP 8.4.29 + Apache 2 (`php:8.4.29-apache`) |
 | Database | MySQL 8.4 (`mysql:8.4`), database `framework` |
 | Extensions | `mysqli`, `gd`; short open tags (`<?`) enabled; legacy `mysql_*`/`mcrypt` calls served by `init_conf/php84_compat.php` |
 | Front end | XHTML templates, jQuery, CSS (`style.css` + `style.responsive.css`) |
