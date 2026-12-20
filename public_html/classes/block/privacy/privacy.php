@@ -20,12 +20,33 @@ class privacy
      * Canonical URL of the full privacy notice, now a database-driven CMS page.
      * Kept in one place so the modal, the footer and the legacy redirect agree.
      */
-    public static function url()
+    public static function url($l='')
     {
+        if($l === '')
+        {
+            if(isset($GLOBALS['l']) && $GLOBALS['l'] !== '')
+            {
+                $l = $GLOBALS['l'];
+            }
+            elseif(isset($_GET['l']) && $_GET['l'] !== '')
+            {
+                $l = $_GET['l'];
+            }
+            elseif(isset($_POST['l']) && $_POST['l'] !== '')
+            {
+                $l = $_POST['l'];
+            }
+        }
+        // Full notices live as database-driven CMS pages, one per language.
+        $pages = array(
+            '2' => '2/14805/body/content/0/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9_%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/',
+            '1' => '1/14806/body/content/0/Privacy_Notice/',
+        );
+        $path = isset($pages[(string)$l]) ? $pages[(string)$l] : $pages['1'];
         $base = defined('_INDEX_PAGE')
             ? substr($_SERVER['SCRIPT_NAME'], 0, -strlen(_INDEX_PAGE))
             : '';
-        return $base . '1/14806/body/content/0/Privacy_Notice/';
+        return $base . $path;
     }
 
     private static function esc($value)
@@ -38,20 +59,20 @@ class privacy
         $rtl = (defined('_DIR') && _DIR == 'rtl');
         $modifier = $rtl ? ' ab-privacy-rtl' : '';
         // Language id is still needed to persist the consent-gated preference.
-        $lang = '';
-        if(isset($GLOBALS['l']) && $GLOBALS['l'] !== '')
+        $lang = ($l !== '') ? (string)$l : '';
+        if($lang === '' && isset($GLOBALS['l']) && $GLOBALS['l'] !== '')
         {
             $lang = (string)$GLOBALS['l'];
         }
-        elseif(isset($_POST['l']) && $_POST['l'] !== '')
+        if($lang === '' && isset($_POST['l']) && $_POST['l'] !== '')
         {
             $lang = (string)$_POST['l'];
         }
-        elseif(isset($_GET['l']) && $_GET['l'] !== '')
+        if($lang === '' && isset($_GET['l']) && $_GET['l'] !== '')
         {
             $lang = (string)$_GET['l'];
         }
-        $policy_url = self::url();
+        $policy_url = self::url($lang);
 
         $html = '<style type="text/css">' . "\n"
               . '.ab-privacy{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:rgba(0,0,0,0.62);overflow:auto;padding:18px;}' . "\n"

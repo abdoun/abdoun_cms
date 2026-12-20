@@ -3,6 +3,25 @@ var hpReq = new Object();
 
 hpReq.activeUrlBody = "";
 hpReq.activeUrlLeft = "";
+
+hpReq.spinner = function() {
+  if(!document.getElementById('hp-spinner-style')) {
+    var s = document.createElement('style');
+    s.id = 'hp-spinner-style';
+    s.type = 'text/css';
+    s.appendChild(document.createTextNode(
+      '.hp-spinner{width:40px;height:40px;margin:6px auto;text-align:center;}'
+      + '.hp-spinner span{display:inline-block;width:28px;height:28px;box-sizing:border-box;'
+      + 'border:4px solid rgba(0,0,0,0.15);border-top-color:#2b6a86;border-radius:50%;'
+      + 'animation:hp-spin 0.8s linear infinite;}'
+      + '@keyframes hp-spin{to{transform:rotate(360deg);}}'
+    ));
+    var head = document.getElementsByTagName('head')[0];
+    if(head) { head.appendChild(s); }
+  }
+  return '<div class="hp-spinner" role="status" aria-label="Loading"><span></span></div>';
+};
+
 hpReq.createXMLHttpRequest = function() {
 	
    try { return new XMLHttpRequest(); } catch(e) {}
@@ -27,7 +46,7 @@ if(tt == -1){
 		
 		}
 
-	document.getElementById(contentDiv).innerHTML = '<div width="100%" align="center"><object id="FlashID" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" width="40" height="40"><param name="movie" value="images/loading.swf" /><param name="quality" value="high" /><param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><object type="application/x-shockwave-flash" data="images/loading.swf" width="40" height="40"><param name="quality" value="high" /> <param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><div> <h4>Content on this page requires a newer version of Adobe Flash Player.</h4><p><a href="http://www.adobe.com/go/getflashplayer"><img src="http://www.adobe.com/images/shared/download_buttons/get_flash_player.gif" alt="Get Adobe Flash player" /></a></p></div></object></object><script type="text/javascript">swfobject.registerObject("FlashID");</script></div>';
+	document.getElementById(contentDiv).innerHTML = hpReq.spinner();
 
 	 xhReq.open("GET", url, true);
 
@@ -71,7 +90,7 @@ if(tt == -1){
 		
 		}
 
-	document.getElementById(contentDiv).innerHTML = '<div width="100%" align="center"><object id="FlashID" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" width="40" height="40"><param name="movie" value="images/loading.swf" /><param name="quality" value="high" /><param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><object type="application/x-shockwave-flash" data="images/loading.swf" width="40" height="40"><param name="quality" value="high" /> <param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><div> <h4>Content on this page requires a newer version of Adobe Flash Player.</h4><p><a href="http://www.adobe.com/go/getflashplayer"><img src="http://www.adobe.com/images/shared/download_buttons/get_flash_player.gif" alt="Get Adobe Flash player" /></a></p></div></object></object><script type="text/javascript">swfobject.registerObject("FlashID");</script></div>';
+	document.getElementById(contentDiv).innerHTML = hpReq.spinner();
 
 	 xhReq1.open("GET", url, true);
 
@@ -114,7 +133,7 @@ if(tt == -1){
 		}
 
 
-document.getElementById(contentDiv).innerHTML = '<div width="100%" align="center"><object id="FlashID" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" width="40" height="40"><param name="movie" value="images/loading.swf" /><param name="quality" value="high" /><param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><object type="application/x-shockwave-flash" data="images/loading.swf" width="40" height="40"><param name="quality" value="high" /> <param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><div> <h4>Content on this page requires a newer version of Adobe Flash Player.</h4><p><a href="http://www.adobe.com/go/getflashplayer"><img src="http://www.adobe.com/images/shared/download_buttons/get_flash_player.gif" alt="Get Adobe Flash player" /></a></p></div></object></object><script type="text/javascript">swfobject.registerObject("FlashID");</script></div>';
+document.getElementById(contentDiv).innerHTML = hpReq.spinner();
 xhReq.open("GET", url, true);
 xhReq.onreadystatechange = function() {
 if (xhReq.readyState != 4)  { return; }
@@ -149,7 +168,7 @@ if(tt == -1){
 		}
 
 
-document.getElementById(contentDiv).innerHTML = '<div width="100%" align="center"><object id="FlashID" classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" width="40" height="40"><param name="movie" value="images/loading.swf" /><param name="quality" value="high" /><param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><object type="application/x-shockwave-flash" data="images/loading.swf" width="40" height="40"><param name="quality" value="high" /> <param name="wmode" value="transparent" /><param name="swfversion" value="6.0.65.0" /><param name="expressinstall" value="scripts/expressInstall.swf" /><div> <h4>Content on this page requires a newer version of Adobe Flash Player.</h4><p><a href="http://www.adobe.com/go/getflashplayer"><img src="http://www.adobe.com/images/shared/download_buttons/get_flash_player.gif" alt="Get Adobe Flash player" /></a></p></div></object></object><script type="text/javascript">swfobject.registerObject("FlashID");</script></div>';
+document.getElementById(contentDiv).innerHTML = hpReq.spinner();
 xhReq2.open("GET", url, true);
 xhReq2.onreadystatechange = function() {
 if (xhReq2.readyState != 4)  { return; }

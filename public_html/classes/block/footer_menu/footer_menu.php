@@ -41,7 +41,7 @@ class footer_menu
        $content='';
        self::data_menu($l,$content);
        // Legal links are shown on every page, independent of the database menu.
-       $content .= '<a href="'.privacy::url().'">'._FOOTER_PRIVACY.'</a> | '
+       $content .= '<a href="'.privacy::url($l).'">'._FOOTER_PRIVACY.'</a> | '
                  . '<a href="'._IMPRINT_URL.'" target="_blank" rel="noopener noreferrer">'._FOOTER_IMPRINT.'</a>';
        $html=str_replace('<tag />',$content,$html);
        //$html=str_replace('<tag />',_FOOTER,$html);

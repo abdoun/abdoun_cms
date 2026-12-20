@@ -304,9 +304,10 @@ and supervisory authority must be replaced with real data before production use.
 - `index.php` and `backup.php` read `abdoun_lang` as the language fallback, so the
   choice persists; without consent no language cookie is set and the DB default
   applies.
-- The full notice is a **database-driven CMS page**:
-  `/1/14806/body/content/0/Privacy_Notice/` (content id 14806, English). The
-  footer and the modal link there; the target lives in `privacy::url()` so all
+- The full notice lives in **database-driven CMS pages**, one per language:
+  `/1/14806/body/content/0/Privacy_Notice/` (English) and
+  `/2/14805/body/content/0/<arabic-title>/` (Arabic). The footer, the modal and
+  the legacy redirect pick the right one through `privacy::url($l)`, so all
   links stay in sync. `privacy.php` is now a 302 redirect for old bookmarks.
 - `admin_init_conf/privacy_notice_14806.sql` writes the notice HTML into the
   `body` field of content 14806. Re-run it after changing the `_PRIVACY_*`
@@ -336,6 +337,7 @@ and supervisory authority must be replaced with real data before production use.
   session checks no longer compare an MD5 hash in SQL.
 - **Security phase 1**: `mysql_db` helpers accept an optional positional `$params` array and run those queries through `mysqli_execute_query()` (bound `?` parameters). Authentication, registration, search, questionnaire, content-ID lookups, vote and admin ID/value queries now bind their request values. `clean::clean_http_sub_arrays()` also restricts `page`/`class`/`type`/`event` to plain identifiers because those are used as table names where binding is impossible. Remaining string-built queries (mostly `add_edit_rec()` write paths and dynamic `ORDER BY` fragments) are still candidates for a later pass.
 - MySQL 8 reserves `GROUPS` as a keyword. `abdoun_mysql_fix_identifiers()` in the compatibility layer backticks it in `from`/`into`/`update`/`join` clauses so the dynamic `page=groups` admin queries keep working.
+- **Flash loaders removed**: the admin/public `Httprequest.class.js` loading indicator is now a pure CSS spinner (`hpReq.spinner()`), so the "Content on this page requires a newer version of Adobe Flash Player" fallback is gone. Unused `swfobject_modified.js`, `expressInstall.swf` and `loading.swf` files were deleted. Media players and the CKEditor Flash uploader are unchanged.
 - Placeholder `javascript://` links were replaced with `javascript:void(0)`; page-app constructors now always receive the POST array, and dynamically called methods are entered as `$this->{$arr['event']}()` so the PHP 7 uniform-variable-syntax change does not break them.
 - The admin popup sizes itself from the browser viewport (not the physical screen) and its script is cache-busted. Native `title` tooltips were removed from public menu/ticker links.
 - The news ticker needs at least two records to animate. The seed data flags three English pages (`join us`, `Sitemap`, `Contact Us`) for the ticker, matching the Arabic set. `.htaccess` rewrite rules use `[NC,B]` so encoded spaces/UTF-8 search terms do not produce Apache 403s.
