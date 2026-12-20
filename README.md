@@ -303,8 +303,15 @@ and supervisory authority must be replaced with real data before production use.
   use `path=/`, `SameSite=Lax` and a one-year expiry.
 - `index.php` and `backup.php` read `abdoun_lang` as the language fallback, so the
   choice persists; without consent no language cookie is set and the DB default
-  applies. `privacy.php` renders the full notice and can withdraw consent.
-- The footer of every public page carries **Privacy** (`privacy.php`) and
+  applies.
+- The full notice is a **database-driven CMS page**:
+  `/1/14806/body/content/0/Privacy_Notice/` (content id 14806, English). The
+  footer and the modal link there; the target lives in `privacy::url()` so all
+  links stay in sync. `privacy.php` is now a 302 redirect for old bookmarks.
+- `admin_init_conf/privacy_notice_14806.sql` writes the notice HTML into the
+  `body` field of content 14806. Re-run it after changing the `_PRIVACY_*`
+  constants in `language/en.php`.
+- The footer of every public page carries **Privacy** (dynamic page) and
   **Imprint** (https://abdullah-alaswad.link/impressum) links, added in
   `classes/block/footer_menu/footer_menu.php`.
 - Un-consented third-party scripts were removed: AddThis from `index.php` and

@@ -16,35 +16,42 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  */
 class privacy
 {
+    /**
+     * Canonical URL of the full privacy notice, now a database-driven CMS page.
+     * Kept in one place so the modal, the footer and the legacy redirect agree.
+     */
+    public static function url()
+    {
+        $base = defined('_INDEX_PAGE')
+            ? substr($_SERVER['SCRIPT_NAME'], 0, -strlen(_INDEX_PAGE))
+            : '';
+        return $base . '1/14806/body/content/0/Privacy_Notice/';
+    }
+
     private static function esc($value)
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-    }
-
-    /** Current language id, used to persist the preference on consent. */
-    private static function current_language()
-    {
-        if(isset($GLOBALS['l']) && $GLOBALS['l'] !== '')
-        {
-            return (string)$GLOBALS['l'];
-        }
-        if(isset($_POST['l']) && $_POST['l'] !== '')
-        {
-            return (string)$_POST['l'];
-        }
-        if(isset($_GET['l']) && $_GET['l'] !== '')
-        {
-            return (string)$_GET['l'];
-        }
-        return '';
     }
 
     public static function view($l='')
     {
         $rtl = (defined('_DIR') && _DIR == 'rtl');
         $modifier = $rtl ? ' ab-privacy-rtl' : '';
-        $lang = ($l !== '') ? $l : self::current_language();
-        $policy_url = 'privacy.php' . ($lang !== '' ? '?l=' . rawurlencode($lang) : '');
+        // Language id is still needed to persist the consent-gated preference.
+        $lang = '';
+        if(isset($GLOBALS['l']) && $GLOBALS['l'] !== '')
+        {
+            $lang = (string)$GLOBALS['l'];
+        }
+        elseif(isset($_POST['l']) && $_POST['l'] !== '')
+        {
+            $lang = (string)$_POST['l'];
+        }
+        elseif(isset($_GET['l']) && $_GET['l'] !== '')
+        {
+            $lang = (string)$_GET['l'];
+        }
+        $policy_url = self::url();
 
         $html = '<style type="text/css">' . "\n"
               . '.ab-privacy{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:rgba(0,0,0,0.62);overflow:auto;padding:18px;}' . "\n"
