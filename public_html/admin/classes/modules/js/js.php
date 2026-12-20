@@ -19,7 +19,7 @@ class js
         <script type="text/javascript" src="js/scripts/ajax_windows/window_effects.js"></script>
         <script type="text/javascript" src="js/scripts/ajax_windows/debug.js"></script>
         <script type="text/javascript" src="js/scripts/ajax_windows/configrations.js?v=2"></script>
-        <script language="javascript" src="js/scripts/Httprequest.class.js" ></script>
+        <script language="javascript" src="js/scripts/Httprequest.class.js?v=<?php echo @filemtime('js/scripts/Httprequest.class.js'); ?>" ></script>
         <script language="javascript" src="js/scripts/js.js" ></script>
         <script language="javascript" src="js/scripts/javaScript.js" ></script>
         <script language="javascript" src="js/scripts/jscript.js" ></script>
