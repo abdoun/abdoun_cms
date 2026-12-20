@@ -285,23 +285,34 @@ Each admin app follows the same pattern: `config.php` (metadata/order), `<app>.p
 
 Branch `en` is LTR and `ar` is RTL; the Arabic stylesheet overrides alignment, floats and submenu borders. `.art-content-layout-row` is forced back to `direction: ltr` in both themes so the content/sidebar cell order stays fixed (sidebar on the right in Arabic) instead of flipping on hover or resize; cell contents keep their own RTL text direction. The admin area follows the same approach: `admin/template/adminpage/{en,ar}/tpl.html` plus the responsive rules appended to `style.css` (the copy at `admin/template/adminpage/style.css` is used on the first visit, before the language cookie is set). `admin/index.php` selects both the template and the assets from the session language, so switching language takes effect on the same request. Most admin apps have hardcoded Arabic UI strings; `admin/language/translations.en.php` maps those phrases to English and is applied by `admin/index.php` and `admin/main.php` when the English language is active. Content stored in the database (for example Arabic article titles) is left untouched. The English and first-visit stylesheets also override the original RTL-oriented text alignment so `l=en` renders left-aligned.
 
-## Demo notice / cookie consent
+## Privacy notice, consent and footer links
 
-A bilingual demo notice (English and Arabic) is injected through the
+A bilingual (English / Arabic) demo and privacy notice is injected through the
 `<privacy_tag />` placeholder at the end of both `template/springbre/{en,ar}/tpl.html`
-files. The notice is built by `classes/block/privacy/privacy.php` from the
-`_PRIVACY_*` constants in `language/{en,ar}.php`. It states that the app is now a
-**demo** and warns visitors **not to enter or submit any real, personal or
-confidential data through the site's forms - use fictional test data only**.
+files. It is built by `classes/block/privacy/privacy.php` from the `_PRIVACY_*`
+constants in `language/{en,ar}.php`. The text was rewritten for GDPR (DSGVO) and
+TDDDG § 25 compliance: controller, purposes and legal bases, recipients, retention,
+data-subject rights, withdrawal of consent and the right to complain to a
+supervisory authority. **Bracketed placeholders for the controller, contact details
+and supervisory authority must be replaced with real data before production use.**
 
-- On first visit the overlay is shown; it is hidden by default, so browsers with
-  JavaScript disabled are unaffected.
-- Clicking **OK** stores `abdoun_privacy=1` in a browser cookie (one year, `path=/`,
-  `SameSite=Lax`) and hides the dialog.
-- A small **Demo / Privacy** / **تجريبي / خصوصية** tab remains at the bottom corner
-  so the notice can be reopened at any time.
-- The replacement runs last in both `index.php` and `backup.php` so the global
-  `images` / `style.` URL rewrites do not touch the inline CSS and JavaScript.
+- On first visit the overlay is shown; it is hidden without JavaScript.
+- Clicking **OK** stores `abdoun_privacy=1` (consent state). The language
+  preference `abdoun_lang` is written **only on consent** - the strictly necessary
+  session and consent cookies need no consent under § 25(2) TDDDG. Both cookies
+  use `path=/`, `SameSite=Lax` and a one-year expiry.
+- `index.php` and `backup.php` read `abdoun_lang` as the language fallback, so the
+  choice persists; without consent no language cookie is set and the DB default
+  applies. `privacy.php` renders the full notice and can withdraw consent.
+- The footer of every public page carries **Privacy** (`privacy.php`) and
+  **Imprint** (https://abdullah-alaswad.link/impressum) links, added in
+  `classes/block/footer_menu/footer_menu.php`.
+- Un-consented third-party scripts were removed: AddThis from `index.php` and
+  `backup.php`, Google Analytics from both `template/springbre/{en,ar}/tpl.html`,
+  and the Facebook `all.js` like-box from `side_menu/parts/facebook/facebook.php`
+  (now a plain link). No analytics, advertising or social-media tracker is loaded.
+- The replacement runs last so the global `images` / `style.` URL rewrites do not
+  touch the inline CSS and JavaScript.
 
 ## Notes
 
@@ -311,6 +322,11 @@ confidential data through the site's forms - use fictional test data only**.
 - PHP short open tags are enabled and required by the source files.
 - `init_conf/php84_compat.php` is loaded for every request via `auto_prepend_file`. It maps the removed `mysql_*` API to `mysqli`, `mcrypt` to OpenSSL, and replaces PHP 5-only functions (`ereg`, `each`, magic quotes). Bareword array constants such as `$modules[mysql_db]` are also declared there. It is a compatibility bridge, not a modernisation: SQL is still largely unescaped, so treat the code as legacy.
 - Methods that PHP 5 allowed to be called statically are now declared `static`; `count()` calls on possibly-null query results are guarded with `?? array()`.
+- **Password hashing**: admin passwords are stored as bcrypt hashes via
+  `admin/classes/modules/auth/auth.php`. Legacy MD5 hashes are still verified and
+  transparently upgraded to bcrypt on the next successful login or password
+  change. `admin_init_conf/framework.sql` now seeds bcrypt hashes. Login and
+  session checks no longer compare an MD5 hash in SQL.
 - **Security phase 1**: `mysql_db` helpers accept an optional positional `$params` array and run those queries through `mysqli_execute_query()` (bound `?` parameters). Authentication, registration, search, questionnaire, content-ID lookups, vote and admin ID/value queries now bind their request values. `clean::clean_http_sub_arrays()` also restricts `page`/`class`/`type`/`event` to plain identifiers because those are used as table names where binding is impossible. Remaining string-built queries (mostly `add_edit_rec()` write paths and dynamic `ORDER BY` fragments) are still candidates for a later pass.
 - MySQL 8 reserves `GROUPS` as a keyword. `abdoun_mysql_fix_identifiers()` in the compatibility layer backticks it in `from`/`into`/`update`/`join` clauses so the dynamic `page=groups` admin queries keep working.
 - Placeholder `javascript://` links were replaced with `javascript:void(0)`; page-app constructors now always receive the POST array, and dynamically called methods are entered as `$this->{$arr['event']}()` so the PHP 7 uniform-variable-syntax change does not break them.

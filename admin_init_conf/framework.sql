@@ -725,8 +725,10 @@ CREATE TABLE `users` (
 -- ----------------------------
 -- Records of users
 -- ----------------------------
-INSERT INTO `users` VALUES ('6', 'manager', '202cb962ac59075b964b07152d234b70', 'manager', '2');
-INSERT INTO `users` VALUES ('34', 'test', '098f6bcd4621d373cade4e832627b4f6', 'supervisor', '2');
+-- Passwords are bcrypt hashes ("123" and "test"). Existing MD5 hashes are
+-- accepted by auth::verify() and upgraded to bcrypt on the next login.
+INSERT INTO `users` VALUES ('6', 'manager', '$2y$12$AKcN43PElEcMTfaDfEu4mu0jkHrBzgJzmpEaRDPtoCsbDCM/Cw6Vq', 'manager', '2');
+INSERT INTO `users` VALUES ('34', 'test', '$2y$12$egdWKVZez7AnS5ree6b8luIyqD2Gs27tJ8/NadZzJUs/1MLC8bbCq', 'supervisor', '2');
 
 -- ----------------------------
 -- Table structure for `vote`

@@ -170,13 +170,37 @@ DEFINE('_DONE','Registering has been completed succesfully');
 DEFINE('_F_P','Advertisements');
 DEFINE('_HEADER','<img src="images/header.jpg" width="1100" height="366" />');
 
-// Demo / privacy notice and cookie consent modal
+// Demo / privacy notice, cookie consent modal and full privacy policy
 DEFINE('_PRIVACY_TITLE','Demo & Privacy Notice');
 DEFINE('_PRIVACY_SUBTITLE','Please read this notice before using the site');
-DEFINE('_PRIVACY_LEAD','This website is now a demo and is provided for demonstration purposes only.');
-DEFINE('_PRIVACY_WARNING_TITLE','Important: please do not enter real or personal data');
+DEFINE('_PRIVACY_LEAD','This website is currently operated as a demo. This notice explains which data is processed when you visit it and which cookies or comparable storage technologies are used.');
+DEFINE('_PRIVACY_WARNING_TITLE','Important: do not enter real or personal data');
 DEFINE('_PRIVACY_WARNING','Because this is a demo, please do not enter or submit any real, personal, private or confidential information - such as your real name, passwords, national ID numbers, bank or card details, medical information, or copies of official documents - through the forms on this site. Please use only fictional test data. Any information you enter may be visible to other visitors and is not protected.');
-DEFINE('_PRIVACY_COOKIES','This site uses essential cookies to remember your language and your choice. By clicking OK you confirm that you have read and understood this notice. Your choice is stored in a cookie in your browser and this notice will not be shown again on this device.');
+DEFINE('_PRIVACY_COOKIES','Strictly necessary cookies (the session cookie and the cookie that remembers your consent) are used without consent because they are required to operate the site and to manage your choice. Your language preference is stored in a cookie only after you consent. You can withdraw consent at any time by deleting the abdoun_lang cookie in your browser.');
 DEFINE('_PRIVACY_OK','OK, I understand');
-DEFINE('_PRIVACY_LINK','Demo / Privacy');
+DEFINE('_PRIVACY_LINK','Demo / Privacy');
+DEFINE('_PRIVACY_MORE','Read the full privacy policy');
+DEFINE('_PRIVACY_WITHDRAW','Withdraw consent and return');
+DEFINE('_PRIVACY_HOME','Back to the site');
+DEFINE('_PRIVACY_UPDATED','Last updated: 20 December 2026');
+DEFINE('_PRIVACY_PLACEHOLDER_NOTE','Demo notice: before this site is used outside the demo, the operator must replace every bracketed placeholder (controller identity, contact details and supervisory authority) with real information.');
+DEFINE('_PRIVACY_S1_T','1. Controller');
+DEFINE('_PRIVACY_S1_B','The controller responsible for data processing on this website is: [Operator name], [Street and number], [Postal code and city], [Country]. Contact: [E-mail address], [Telephone].');
+DEFINE('_PRIVACY_S2_T','2. Visiting the website (server log data)');
+DEFINE('_PRIVACY_S2_B','When you open this site, the web server / hosting provider automatically processes technical data transmitted by your browser: IP address, date and time of the request, requested page, referrer, browser type and version, operating system and amount of data transferred. This is necessary to deliver the site and to ensure its security and stability. Legal basis: Article 6(1)(f) GDPR (legitimate interest in operating a secure website). The hosting provider stores this information according to its retention policy; it is not combined with other data about you unless required by law.');
+DEFINE('_PRIVACY_S3_T','3. Cookies and comparable storage technologies (§ 25 TDDDG)');
+DEFINE('_PRIVACY_S3_B','The following storage technologies are used: PHPSESSID - a strictly necessary session cookie used to maintain your session (§ 25(2) TDDDG, no consent required); abdoun_privacy - stores your consent decision for one year so that the notice is not shown again (§ 25(2) TDDDG, strictly necessary to manage consent); abdoun_lang - remembers your language choice and is set only after you consent (§ 25(1) TDDDG, legal basis Article 6(1)(a) GDPR), stored for one year; l (admin area only) - remembers the interface language of authenticated administrators and is strictly necessary for the admin service you requested (§ 25(2) TDDDG). No analytics, advertising or third-party tracking cookies are used and no third-party social-media scripts are loaded. You can delete or block cookies in your browser settings at any time; blocking strictly necessary cookies may affect the function of the site.');
+DEFINE('_PRIVACY_S4_T','4. Forms and inquiries');
+DEFINE('_PRIVACY_S4_B','If you use contact, registration or other forms on this site, the data you enter is processed in order to handle your request and to communicate with you. Legal basis: Article 6(1)(b) GDPR (performance of a contract / pre-contractual steps) or Article 6(1)(a) GDPR (consent). Because this is a demo, please do not submit real or sensitive personal data. Data entered into the forms may be visible to other visitors and is not protected; do not use the forms for real inquiries.');
+DEFINE('_PRIVACY_S5_T','5. Recipients');
+DEFINE('_PRIVACY_S5_B','Data is processed by the hosting provider on our behalf. We do not sell data and we do not share it with advertising networks, analytics providers or other third parties. Data may be disclosed to public authorities where legally required.');
+DEFINE('_PRIVACY_S6_T','6. Retention periods');
+DEFINE('_PRIVACY_S6_B','Data is stored only as long as necessary for the purposes described above or as required by law. Session data is deleted when your session ends; the consent and language cookies expire after one year or when you delete them. Server log data is kept by the hosting provider for its short retention period.');
+DEFINE('_PRIVACY_S7_T','7. Your rights');
+DEFINE('_PRIVACY_S7_B','Under the GDPR you have the right to information (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection to processing based on legitimate interest (Art. 21). You may withdraw consent at any time with effect for the future (Art. 7(3)); this does not affect the lawfulness of processing before withdrawal. You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77), in particular the authority competent for your place of residence or work: [Name and address of the competent supervisory authority]. To exercise your rights, contact the controller using the details in section 1.');
+DEFINE('_PRIVACY_S8_T','8. Changes to this notice');
+DEFINE('_PRIVACY_S8_B','This notice is updated when the processing of data or the legal requirements change. The current version is always available through the Privacy link in the footer.');
+DEFINE('_FOOTER_PRIVACY','Privacy');
+DEFINE('_FOOTER_IMPRINT','Imprint');
+DEFINE('_IMPRINT_URL','https://abdullah-alaswad.link/impressum');
 ?>

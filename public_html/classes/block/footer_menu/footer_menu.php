@@ -37,8 +37,12 @@ class footer_menu
     static function view($l='')
 
     {
-       $html=self::template_include();
-       self::data_menu($l,$content);
+       $html=self::template_include();
+       $content='';
+       self::data_menu($l,$content);
+       // Legal links are shown on every page, independent of the database menu.
+       $content .= '<a href="privacy.php?l='.rawurlencode($l).'">'._FOOTER_PRIVACY.'</a> | '
+                 . '<a href="'._IMPRINT_URL.'" target="_blank" rel="noopener noreferrer">'._FOOTER_IMPRINT.'</a>';
        $html=str_replace('<tag />',$content,$html);
        //$html=str_replace('<tag />',_FOOTER,$html);
        $html=str_replace('<tag_copyright />',_FOOTER,$html);

@@ -1,7 +1,7 @@
 <?php
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
 /**
- * Demo / privacy notice and cookie consent modal.
+ * Privacy notice and consent modal.
  *
  * The returned markup is injected into the <privacy_tag /> placeholder of
  * both springbre templates at the END of the front controllers, after the global
@@ -9,8 +9,10 @@ if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'
  * left untouched.
  *
  * No JavaScript -> the overlay stays hidden, so the site remains usable.
- * Clicking OK stores consent in a browser cookie for one year and a small
- * "Demo / Privacy" tab is shown so the notice can be reopened at any time.
+ * Clicking OK stores the consent decision and (only then) the language
+ * preference in cookies for one year. A small "Demo / Privacy" tab is shown so
+ * the notice can be reopened at any time. Consent can be withdrawn by deleting
+ * the abdoun_lang cookie; the strictly necessary cookies are not consent based.
  */
 class privacy
 {
@@ -19,10 +21,30 @@ class privacy
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
     }
 
+    /** Current language id, used to persist the preference on consent. */
+    private static function current_language()
+    {
+        if(isset($GLOBALS['l']) && $GLOBALS['l'] !== '')
+        {
+            return (string)$GLOBALS['l'];
+        }
+        if(isset($_POST['l']) && $_POST['l'] !== '')
+        {
+            return (string)$_POST['l'];
+        }
+        if(isset($_GET['l']) && $_GET['l'] !== '')
+        {
+            return (string)$_GET['l'];
+        }
+        return '';
+    }
+
     public static function view($l='')
     {
         $rtl = (defined('_DIR') && _DIR == 'rtl');
         $modifier = $rtl ? ' ab-privacy-rtl' : '';
+        $lang = ($l !== '') ? $l : self::current_language();
+        $policy_url = 'privacy.php' . ($lang !== '' ? '?l=' . rawurlencode($lang) : '');
 
         $html = '<style type="text/css">' . "\n"
               . '.ab-privacy{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:rgba(0,0,0,0.62);overflow:auto;padding:18px;}' . "\n"
@@ -36,6 +58,7 @@ class privacy
               . '.ab-privacy-warning{margin:0 0 12px;padding:12px 14px;background:#fff6e5;border-left:4px solid #d98600;border-radius:3px;}' . "\n"
               . '.ab-privacy-warning-title{margin:0 0 6px;font-weight:bold;color:#8a4b00;}' . "\n"
               . '.ab-privacy-cookies{margin:0;color:#555555;}' . "\n"
+              . '.ab-privacy-more{display:inline-block;margin-top:6px;color:#1d6f8a;font-weight:bold;}' . "\n"
               . '.ab-privacy-footer{padding:8px 22px 20px;text-align:right;}' . "\n"
               . '.ab-privacy-ok{background:#acbebc;color:#1d2b2a;border:1px solid #8fa6a3;padding:9px 22px;font-size:14px;font-weight:bold;cursor:pointer;border-radius:3px;}' . "\n"
               . '.ab-privacy-ok:hover{background:#9db3b0;}' . "\n"
@@ -59,6 +82,7 @@ class privacy
                . '        <p>' . self::esc(_PRIVACY_WARNING) . '</p>' . "\n"
                . '      </div>' . "\n"
                . '      <p class="ab-privacy-cookies">' . self::esc(_PRIVACY_COOKIES) . '</p>' . "\n"
+               . '      <a class="ab-privacy-more" href="' . self::esc($policy_url) . '">' . self::esc(_PRIVACY_MORE) . '</a>' . "\n"
                . '    </div>' . "\n"
                . '    <div class="ab-privacy-footer">' . "\n"
                . '      <button type="button" class="ab-privacy-ok" id="abdoun-privacy-ok">' . self::esc(_PRIVACY_OK) . '</button>' . "\n"
@@ -70,6 +94,8 @@ class privacy
         $html .= '<script type="text/javascript">' . "\n"
                . '(function () {' . "\n"
                . '  var name = "abdoun_privacy";' . "\n"
+               . '  var langName = "abdoun_lang";' . "\n"
+               . '  var lang = ' . json_encode($lang) . ';' . "\n"
                . '  var overlay = document.getElementById("abdoun-privacy");' . "\n"
                . '  var ok = document.getElementById("abdoun-privacy-ok");' . "\n"
                . '  var reopen = document.getElementById("abdoun-privacy-reopen");' . "\n"
@@ -98,7 +124,9 @@ class privacy
                . '  onClick(ok, function () {' . "\n"
                . '    var date = new Date();' . "\n"
                . '    date.setFullYear(date.getFullYear() + 1);' . "\n"
-               . '    document.cookie = name + "=1; expires=" + date.toUTCString() + "; path=/; SameSite=Lax";' . "\n"
+               . '    var expires = "; expires=" + date.toUTCString() + "; path=/; SameSite=Lax";' . "\n"
+               . '    document.cookie = name + "=1" + expires;' . "\n"
+               . '    if (lang) { document.cookie = langName + "=" + encodeURIComponent(lang) + expires; }' . "\n"
                . '    hide(overlay);' . "\n"
                . '    show(reopen);' . "\n"
                . '  });' . "\n"

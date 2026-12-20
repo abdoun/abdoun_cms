@@ -35,9 +35,8 @@ class facebook
     }
     protected static function browse()
     {
-        ?><script src="http://connect.facebook.net/en_US/all.js#xfbml=1"></script>
-       	<fb:like-box border_color="#AAAAAA" header="true" href="https://www.facebook.com/R.L.C.Damascus" show_faces="true" stream="true" width="230" height="600"></fb:like-box>
-        <?php
+        // Third-party script removed: it set tracking cookies without consent.
+        print('<a href="https://www.facebook.com/R.L.C.Damascus" target="_blank" rel="noopener noreferrer">Facebook</a>');
     }
     static function view($l='')
     {

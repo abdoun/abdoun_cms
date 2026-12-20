@@ -1,55 +1,44 @@
 <?php
 if(!defined('_PHP_DOT_PRO') || _PHP_DOT_PRO!='ebdbf06090f7fcd532551060tfb9a5543'){exit;}
-class perm
-{
+class perm
+{
+    /**
+     * Verify the session credentials against the stored hash. Supports both
+     * bcrypt and legacy MD5 hashes without storing the password hash in SQL.
+     */
+    private static function authenticated_account()
+    {
+        if(empty($_SESSION['user']) || empty($_SESSION['pass']))
+        {
+            return false;
+        }
+        $account = auth::account($_SESSION['user']);
+        if(!$account || !auth::verify($_SESSION['pass'], $account['pass']))
+        {
+            return false;
+        }
+        return $account;
+    }
     static function check_login($perm=array('manager'))
 
-    {
-        if(!empty($_SESSION['user']) && !empty($_SESSION['pass']))
-        {
-            $re=mysql_fetch_array(mysql_query("select perm from users where user='".$_SESSION['user']."' and pass='".md5($_SESSION['pass'])."'"));
-        	if(!in_array($re['perm'],$perm))
-        	{
-        		return false;
-        	}
-            else
-            {
-                return true;
-            }
-        }
-        else
-        {
-            return false;
-        }        
-    }
-    function check_session($perm=array('manager'))
-    {
-    	$re=mysql_fetch_array(mysql_query("select perm from users where user='".$_SESSION[user]."' and pass='".md5($_SESSION[pass])."'"));
-    	if(!in_array($re['perm'],$perm))
-    	{
-    		goto_('index.php?abdoun=login','عذراً عليك تسجيل الدخول');
-    		exit();
-    	}
-    }
+    {
+        $account = self::authenticated_account();
+        return ($account && in_array($account['perm'], $perm));
+    }
+    function check_session($perm=array('manager'))
+    {
+        $account = self::authenticated_account();
+        if(!$account || !in_array($account['perm'],$perm))
+        {
+            goto_('index.php?abdoun=login','عذراً عليك تسجيل الدخول');
+            exit();
+        }
+    }
     static function get_id_user()
 
-    {
-        if(!empty($_SESSION['user']) && !empty($_SESSION['pass']))
-        {
-            $re=mysql_fetch_array(mysql_query("select id from users where user='".$_SESSION['user']."' and pass='".md5($_SESSION['pass'])."'"));
-            if($re['id']=='')
-            {
-                return false;
-            }    
-            else
-            {
-                return $re['id'];
-            }
-        }
-        else
-        {
-            return false;
-        }
+    {
+        $account = self::authenticated_account();
+        return ($account && $account['id']!=='') ? $account['id'] : false;
     }
     static function get_name_user($id)
 

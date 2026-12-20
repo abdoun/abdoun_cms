@@ -296,7 +296,7 @@ class user_area
 
     	 }
 
-		elseif(mysql_db::get_rec_no("users where user=? and pass=? and enabled=2", array($this->post['username'], md5($this->post['password'])))<1)
+		elseif(!auth::login($this->post['username'], $this->post['password']))
 
 		{
 
@@ -349,7 +349,7 @@ class user_area
             {
 
                 $new_pass=$this->post['pass'];
-                $this->post['pass']=md5($new_pass);
+                $this->post['pass']=auth::hash($new_pass);
 
             }
 

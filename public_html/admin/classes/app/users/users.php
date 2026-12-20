@@ -109,7 +109,7 @@ class users
         {
             if($this->post['pass']!='')
             {
-                $this->post['pass']=md5($this->post['pass']);
+                $this->post['pass']=auth::hash($this->post['pass']);
             }
             $this->post=mysql_db::remove_from_array($this->post,'submit');
             
